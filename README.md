@@ -1,62 +1,12 @@
 # Homebase
 
+Homebase combines search filters, saved listings, and natural-language retrieval for Toronto housing listings.
+
 [![CI](https://github.com/beaprogram/Homebase/actions/workflows/ci.yml/badge.svg)](https://github.com/beaprogram/Homebase/actions/workflows/ci.yml)
-
-A full-stack housing search platform for Toronto renters and buyers. Homebase combines structured listing filters, saved listings, JWT authentication, and a natural-language retrieval service in one repository.
-
-## Product preview
 
 | Search and AI interface | Account creation |
 |---|---|
 | ![Homebase search interface](docs/screenshots/home-search.png) | ![Homebase account creation](docs/screenshots/register.png) |
-
-The [public frontend preview](https://homebase-frontend-54zw.onrender.com) demonstrates the current UI. API-backed listings, authentication, and AI responses require active backend, database, and AI services; the previous public backend URL was not healthy when this README was updated. The repository's Docker Compose setup is the reproducible way to evaluate the complete stack.
-
-## What is implemented
-
-| Area | Current repository evidence |
-|---|---|
-| Web client | React and TypeScript pages for search, listing details, registration, login, and saved listings |
-| REST API | Spring Boot controllers and services for authentication, listings, filters, and saved listings |
-| Data | PostgreSQL schema and Flyway migrations, including seeded listings and pgvector support |
-| Applied AI | FastAPI `/ask` endpoint with embedding, retrieval, and Claude integration modules |
-| Analytics | Python ingestion, dbt staging/mart models, a Prefect flow, and a Streamlit dashboard |
-| Quality | JUnit/Mockito, Vitest/Testing Library, pytest, and Playwright suites |
-| Delivery | Dockerfiles, Docker Compose, a Render blueprint, GitHub Actions CI, and optional Azure Terraform |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    U["Web browser"] --> FE["React + TypeScript"]
-    FE --> API["Spring Boot REST API"]
-    FE --> AI["FastAPI retrieval service"]
-    API --> DB[("PostgreSQL + pgvector")]
-    AI --> DB
-
-    INGEST["Toronto data ingestors"] --> DB
-    DB --> DBT["dbt models"]
-    DBT --> DASH["Streamlit analytics"]
-
-    COMPOSE["Docker Compose"] -. local orchestration .-> FE
-    COMPOSE -.-> API
-    COMPOSE -.-> AI
-    RENDER["Render blueprint"] -. deployment config .-> FE
-    AZURE["Azure Terraform"] -. optional reference architecture .-> API
-```
-
-Solid lines describe application and data flows present in the code. Dotted lines describe delivery configuration. The Azure resources under `infra/` are an optional reference architecture; this repository does not claim that they are currently deployed.
-
-## Technology
-
-| Layer | Tools |
-|---|---|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand |
-| Backend | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, OpenAPI |
-| AI service | Python 3.12, FastAPI, sentence-transformers, Anthropic API |
-| Data | PostgreSQL 16, pgvector, Flyway, dbt, Prefect, Streamlit |
-| Testing | JUnit, Mockito, Vitest, Testing Library, pytest, Playwright |
-| Delivery | Docker, Docker Compose, GitHub Actions, Render, Terraform |
 
 ## Run locally
 
@@ -81,23 +31,13 @@ After the services are healthy:
 
 To stop the stack, run `docker compose down`. Add `-v` only when you intentionally want to delete the local database volume.
 
-## API overview
+The [public frontend preview](https://homebase-frontend-54zw.onrender.com) demonstrates the current UI. API-backed listings, authentication, and AI responses require active backend, database, and AI services. The previous public backend URL was not healthy when this README was updated. The repository's Docker Compose setup is the reproducible way to evaluate the complete stack.
 
-```text
-POST   /api/auth/register
-POST   /api/auth/login
-GET    /api/listings
-GET    /api/listings/{id}
-GET    /api/saved-listings
-POST   /api/saved-listings/{listingId}
-DELETE /api/saved-listings/{listingId}
+<a id="run-the-checks"></a>
 
-POST   /ask                    # AI service
-```
+## Results and verification
 
-The running backend exposes the complete OpenAPI contract at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
-
-## Run the checks
+The repository has JUnit/Mockito and Vitest suites, Python tests for the retrieval endpoint and ingestion, and a Playwright suite for the full stack. The public frontend preview shows the interface. Use the Compose stack for API-backed listings, sign-in, and generated answers.
 
 ```bash
 # Backend
@@ -122,6 +62,63 @@ pytest
 ```
 
 The GitHub Actions workflow runs these independent checks on pull requests and pushes to `main`.
+
+## Design decisions
+
+- React sends listing and account requests to Spring Boot and natural-language questions to FastAPI.
+- PostgreSQL stores listings and saved results. pgvector supports retrieval alongside the relational search data.
+- Separate ingestion and dbt transformations support the analytics dashboard without depending on a hosted schedule.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Web browser"] --> FE["React + TypeScript"]
+    FE --> API["Spring Boot REST API"]
+    FE --> AI["FastAPI retrieval service"]
+    API --> DB[("PostgreSQL + pgvector")]
+    AI --> DB
+
+    INGEST["Toronto data ingestors"] --> DB
+    DB --> DBT["dbt models"]
+    DBT --> DASH["Streamlit analytics"]
+
+    COMPOSE["Docker Compose"] -. local orchestration .-> FE
+    COMPOSE -.-> API
+    COMPOSE -.-> AI
+    RENDER["Render blueprint"] -. deployment config .-> FE
+    AZURE["Azure Terraform"] -. optional reference architecture .-> API
+```
+
+Solid lines describe application and data flows present in the code. Dotted lines describe delivery configuration. The Azure resources under `infra/` are an optional reference architecture. This repository does not claim that they are currently deployed.
+
+## What is implemented
+
+| Area | Current repository evidence |
+|---|---|
+| Web client | React and TypeScript pages for search, listing details, registration, login, and saved listings |
+| REST API | Spring Boot controllers and services for authentication, listings, filters, and saved listings |
+| Data | PostgreSQL schema and Flyway migrations, including seeded listings and pgvector support |
+| Applied AI | FastAPI `/ask` endpoint with embedding, retrieval, and Claude integration modules |
+| Analytics | Python ingestion, dbt staging/mart models, a Prefect flow, and a Streamlit dashboard |
+| Quality | JUnit/Mockito, Vitest/Testing Library, pytest, and Playwright suites |
+| Delivery | Dockerfiles, Docker Compose, a Render blueprint, GitHub Actions CI, and optional Azure Terraform |
+
+## API overview
+
+```text
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/listings
+GET    /api/listings/{id}
+GET    /api/saved-listings
+POST   /api/saved-listings/{listingId}
+DELETE /api/saved-listings/{listingId}
+
+POST   /ask                    # AI service
+```
+
+The running backend exposes the complete OpenAPI contract at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
 
 ## Data and analytics
 
@@ -173,10 +170,21 @@ docs/screenshots/     Product evidence and capture guide
 
 ## Current limitations
 
-- The public frontend preview is not proof that every backing service is healthy; verify all health endpoints before sharing it as a complete live demo.
+- The public frontend preview is not proof that every backing service is healthy. Verify all health endpoints before sharing it as a complete live demo.
 - The AI answer path needs an Anthropic API key and generated embeddings.
 - The Prefect flow and Azure infrastructure are configured in code but are not claimed as continuously running public infrastructure.
 - Playwright tests require the full local stack and are not part of the lightweight pull-request workflow yet.
+
+## Technology
+
+| Layer | Tools |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand |
+| Backend | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, OpenAPI |
+| AI service | Python 3.12, FastAPI, sentence-transformers, Anthropic API |
+| Data | PostgreSQL 16, pgvector, Flyway, dbt, Prefect, Streamlit |
+| Testing | JUnit, Mockito, Vitest, Testing Library, pytest, Playwright |
+| Delivery | Docker, Docker Compose, GitHub Actions, Render, Terraform |
 
 ## Contributing and security
 
