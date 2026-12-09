@@ -23,7 +23,7 @@ export default function HomePage() {
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-4xl font-bold mb-3">Find your next home in Toronto</h1>
           <p className="text-primary-200 text-lg">
-            Search thousands of rental and for-sale listings. Filter by neighbourhood, transit access, and price.
+            Search Toronto housing listings. Filter by neighbourhood, type, price, and bedrooms.
           </p>
         </div>
       </div>
