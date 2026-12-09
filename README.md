@@ -1,73 +1,36 @@
 # Homebase
 
-Homebase combines search filters, saved listings, and natural-language retrieval for Toronto housing listings.
+Toronto housing search that combines structured filters, saved listings and natural-language questions answered from the same listing data.
 
 [![CI](https://github.com/beaprogram/Homebase/actions/workflows/ci.yml/badge.svg)](https://github.com/beaprogram/Homebase/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/beaprogram/Homebase)](LICENSE)
+[![Top language](https://img.shields.io/github/languages/top/beaprogram/Homebase)](https://github.com/beaprogram/Homebase)
 
-| Search and AI interface | Account creation |
+## Live demo
+
+The [public frontend preview](https://homebase-frontend-54zw.onrender.com) shows the interface. API-backed listings, sign-in and AI answers need the backend, database and AI service, and the previous public backend URL was not healthy when this README was updated. The Docker Compose setup below is the reproducible way to evaluate the complete stack.
+
+![Homebase search page with the AI question box, filters and 20 seeded Toronto listings](docs/images/search-results.jpg)
+
+| Listing detail | Account creation |
 |---|---|
-| ![Homebase search interface](docs/screenshots/home-search.png) | ![Homebase account creation](docs/screenshots/register.png) |
+| ![Listing detail page with photo, price, rooms and description](docs/images/listing-detail.jpg) | ![Account creation form](docs/screenshots/register.png) |
 
-## Run locally
+## What it does
 
-### Prerequisites
+- **Search and save.** Filter listings by neighbourhood, type, price and bedrooms, open a detail page, and save listings to an account (Spring Boot REST API with JWT authentication).
+- **Ask in plain language.** A FastAPI service embeds the question, retrieves matching listings from PostgreSQL with pgvector, and asks Claude to answer from those listings.
+- **Analyse the market.** Python ingestors load Toronto Open Data and transit data, dbt models transform it, and a Streamlit dashboard reports on it.
 
-- Docker with Docker Compose
-- An Anthropic API key only if you want generated AI answers
+## Key results
 
-```bash
-git clone https://github.com/beaprogram/Homebase.git
-cd Homebase
-cp .env.example .env
-# Add ANTHROPIC_API_KEY to .env if needed.
-docker compose up --build
-```
+| Result | Measured | Source |
+|---|---|---|
+| Automated tests | 34 passing in CI: 20 JUnit and Mockito backend tests, 4 Vitest frontend tests, 4 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
+| Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
+| End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile; they need the full stack and are not yet run in CI | [playwright/tests](playwright/tests) |
 
-After the services are healthy:
-
-- Frontend: `http://localhost:3000`
-- Backend API docs: `http://localhost:8080/swagger-ui.html`
-- AI service docs: `http://localhost:8000/docs`
-
-To stop the stack, run `docker compose down`. Add `-v` only when you intentionally want to delete the local database volume.
-
-The [public frontend preview](https://homebase-frontend-54zw.onrender.com) demonstrates the current UI. API-backed listings, authentication, and AI responses require active backend, database, and AI services. The previous public backend URL was not healthy when this README was updated. The repository's Docker Compose setup is the reproducible way to evaluate the complete stack.
-
-<a id="run-the-checks"></a>
-
-## Results and verification
-
-The repository has JUnit/Mockito and Vitest suites, Python tests for the retrieval endpoint and ingestion, and a Playwright suite for the full stack. The public frontend preview shows the interface. Use the Compose stack for API-backed listings, sign-in, and generated answers.
-
-```bash
-# Backend
-cd backend
-mvn test
-
-# Frontend
-cd ../frontend
-npm ci
-npm test
-npm run build
-
-# AI service
-cd ../ai-service
-python -m pip install -r requirements.txt
-pytest
-
-# Ingestion
-cd ../data/ingestion
-python -m pip install -r requirements.txt
-pytest
-```
-
-The GitHub Actions workflow runs these independent checks on pull requests and pushes to `main`.
-
-## Design decisions
-
-- React sends listing and account requests to Spring Boot and natural-language questions to FastAPI.
-- PostgreSQL stores listings and saved results. pgvector supports retrieval alongside the relational search data.
-- Separate ingestion and dbt transformations support the analytics dashboard without depending on a hosted schedule.
+No retrieval-quality or latency measurements have been taken yet.
 
 ## Architecture
 
@@ -90,19 +53,61 @@ flowchart LR
     AZURE["Azure Terraform"] -. optional reference architecture .-> API
 ```
 
-Solid lines describe application and data flows present in the code. Dotted lines describe delivery configuration. The Azure resources under `infra/` are an optional reference architecture. This repository does not claim that they are currently deployed.
+Solid lines are application and data flows in the code. Dotted lines are delivery configuration. The Azure resources under `infra/` are an optional reference architecture and are not deployed.
 
-## What is implemented
+## Quick start
 
-| Area | Current repository evidence |
+Requires Docker with Docker Compose. An Anthropic API key is needed only for generated AI answers.
+
+```bash
+cp .env.example .env    # add ANTHROPIC_API_KEY for AI answers
+docker compose up --build
+```
+
+After the services are healthy:
+
+- Frontend: http://localhost:3000
+- Backend API docs: http://localhost:8080/swagger-ui.html
+- AI service docs: http://localhost:8000/docs
+
+Stop with `docker compose down`. Add `-v` only to delete the local database volume.
+
+## Tests
+
+```bash
+cd backend && mvn test                                                   # 20 tests
+cd frontend && npm ci && npm test && npm run build                       # 4 tests
+cd ai-service && pip install -r requirements.txt && pytest               # 4 tests
+cd data/ingestion && pip install -r requirements.txt && pytest           # 6 tests
+```
+
+Current verified count: **34 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
+
+## Tech stack
+
+| Layer | Tools |
 |---|---|
-| Web client | React and TypeScript pages for search, listing details, registration, login, and saved listings |
-| REST API | Spring Boot controllers and services for authentication, listings, filters, and saved listings |
-| Data | PostgreSQL schema and Flyway migrations, including seeded listings and pgvector support |
-| Applied AI | FastAPI `/ask` endpoint with embedding, retrieval, and Claude integration modules |
-| Analytics | Python ingestion, dbt staging/mart models, a Prefect flow, and a Streamlit dashboard |
-| Quality | JUnit/Mockito, Vitest/Testing Library, pytest, and Playwright suites |
-| Delivery | Dockerfiles, Docker Compose, a Render blueprint, GitHub Actions CI, and optional Azure Terraform |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand |
+| Backend | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, OpenAPI |
+| AI service | Python 3.12, FastAPI, sentence-transformers, Anthropic API |
+| Data | PostgreSQL 16, pgvector, Flyway, dbt, Prefect, Streamlit |
+| Testing | JUnit, Mockito, Vitest, Testing Library, pytest, Playwright |
+| Delivery | Docker, Docker Compose, GitHub Actions, Render, Terraform |
+
+## Project structure
+
+```text
+backend/             Spring Boot API, Flyway migrations and tests
+frontend/            React application and component tests
+ai-service/          FastAPI retrieval service and tests
+data/ingestion/      Toronto Open Data and transit ingestors and tests
+data/dbt/            Transformations and data-quality tests
+data/orchestration/  Prefect flow
+analytics/           Streamlit dashboard
+playwright/          End-to-end browser tests
+infra/               Optional Azure Terraform
+docs/                Screenshots
+```
 
 ## API overview
 
@@ -118,11 +123,11 @@ DELETE /api/saved-listings/{listingId}
 POST   /ask                    # AI service
 ```
 
-The running backend exposes the complete OpenAPI contract at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
+The running backend serves the full OpenAPI contract at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
 
 ## Data and analytics
 
-The repository includes Toronto Open Data and transit ingestors, dbt staging/mart models, generic data tests, a Prefect orchestration flow, and a Streamlit dashboard. Run these components explicitly rather than assuming a hosted nightly schedule:
+Run the ingestion and transformations explicitly; no hosted nightly schedule is claimed:
 
 ```bash
 cd data/ingestion
@@ -134,61 +139,22 @@ dbt run
 dbt test
 ```
 
-## Deployment options
+## Deployment
 
-### Render
+`render.yaml` defines a PostgreSQL database, the Spring Boot service, a static frontend and the FastAPI service. After provisioning, set `VITE_API_BASE_URL` and `VITE_AI_SERVICE_URL` to the generated service URLs and verify every health endpoint before presenting it as a live demo.
 
-`render.yaml` defines a PostgreSQL database, Spring Boot service, static frontend, and FastAPI service. After provisioning, verify the generated public service URLs and set `VITE_API_BASE_URL` and `VITE_AI_SERVICE_URL` to those exact URLs before presenting the deployment as a live demo.
+`infra/` contains Terraform for an Azure reference architecture. Review `terraform plan`, cost, credentials and the target subscription before any `terraform apply`.
 
-### Azure reference architecture
+## Limitations
 
-`infra/` contains Terraform for an Azure-based deployment. Treat it as infrastructure code to review and plan before applying:
-
-```bash
-cd infra
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-```
-
-Do not run `terraform apply` until the plan, cost, credentials, and target subscription have been reviewed.
-
-## Repository map
-
-```text
-backend/             Spring Boot API and tests
-frontend/            React application and component tests
-ai-service/          FastAPI retrieval service and tests
-data/ingestion/      Source ingestors and tests
-data/dbt/            Transformations and data-quality tests
-data/orchestration/  Prefect flow
-analytics/           Streamlit dashboard
-infra/               Optional Azure Terraform
-playwright/           End-to-end browser tests
-docs/screenshots/     Product evidence and capture guide
-```
-
-## Current limitations
-
-- The public frontend preview is not proof that every backing service is healthy. Verify all health endpoints before sharing it as a complete live demo.
+- The public frontend preview is not proof that the backing services are healthy.
 - The AI answer path needs an Anthropic API key and generated embeddings.
-- The Prefect flow and Azure infrastructure are configured in code but are not claimed as continuously running public infrastructure.
-- Playwright tests require the full local stack and are not part of the lightweight pull-request workflow yet.
-
-## Technology
-
-| Layer | Tools |
-|---|---|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand |
-| Backend | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, OpenAPI |
-| AI service | Python 3.12, FastAPI, sentence-transformers, Anthropic API |
-| Data | PostgreSQL 16, pgvector, Flyway, dbt, Prefect, Streamlit |
-| Testing | JUnit, Mockito, Vitest, Testing Library, pytest, Playwright |
-| Delivery | Docker, Docker Compose, GitHub Actions, Render, Terraform |
+- The Prefect flow and Azure infrastructure exist as code and are not running as public infrastructure.
+- The Playwright suite needs the full local stack and is not part of CI yet.
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [SECURITY.md](SECURITY.md) for responsible disclosure. Do not commit `.env` files, cloud credentials, database passwords, or API keys.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Do not commit `.env` files, cloud credentials, database passwords or API keys.
 
 ## License
 
