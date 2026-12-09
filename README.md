@@ -192,4 +192,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [SECURIT
 
 ## License
 
-No open-source license has been selected yet. Until one is added, the code remains copyrighted by its contributors.
+[MIT](LICENSE).
