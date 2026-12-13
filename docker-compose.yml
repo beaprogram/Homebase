@@ -57,7 +57,7 @@ services:
     environment:
       DATABASE_URL: postgresql://homebase:homebase@postgres:5432/homebase
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      MODEL_NAME: claude-sonnet-4-6
+      LLM_MODEL: claude-sonnet-4-6
     ports:
       - "8000:8000"
     depends_on:
