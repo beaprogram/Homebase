@@ -1,0 +1,12 @@
+# The free public demo: DEMO_MODE answers the example questions from app/demo_answers.json and
+# searches the database live with their stored embeddings, so neither PyTorch nor the embedding
+# model is installed. The full service is ./Dockerfile.
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-service.txt .
+RUN pip install --no-cache-dir -r requirements-service.txt
+COPY app ./app
+ENV DEMO_MODE=true
+EXPOSE 8000
+# Hosting platforms such as Render choose the port through $PORT.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

@@ -15,6 +15,11 @@ class Settings(BaseSettings):
     # Without it the URL is built from the DB_* parts below.
     database_url_env: str = Field(default="", validation_alias="DATABASE_URL")
 
+    # The free public demo (see app/services/demo.py): example questions only, with answers
+    # generated ahead of time by scripts/build_demo_answers.py. Empty path means the bundled file.
+    demo_mode: bool = False
+    demo_answers_path: str = ""
+
     db_host: str = "localhost"
     db_port: int = 5432
     db_name: str = "homebase"

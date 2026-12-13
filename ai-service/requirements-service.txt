@@ -1,0 +1,11 @@
+# What the service needs at runtime apart from the local embedding model. Dockerfile.demo (the free
+# public demo, DEMO_MODE=true) installs only this; requirements.txt adds the model and test tools.
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+anthropic==0.40.0
+psycopg2-binary==2.9.10
+pgvector==0.3.5
+pydantic==2.9.2
+pydantic-settings==2.6.0
+python-dotenv==1.0.1
+httpx==0.28.0
