@@ -1,30 +1,48 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
-import type { AskResponse, Listing } from '../../types'
+import type { AskExamples, AskResponse, Listing } from '../../types'
 import Button from '../ui/Button'
 import Spinner from '../ui/Spinner'
+
+const AI_BASE = import.meta.env.VITE_AI_SERVICE_URL ?? ''
 
 export default function AskPanel() {
   const [query, setQuery] = useState('')
   const [result, setResult] = useState<AskResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [examples, setExamples] = useState<string[]>([])
 
-  const AI_BASE = import.meta.env.VITE_AI_SERVICE_URL ?? ''
+  // Example questions are optional: an AI service without them, or none at all, shows no chips.
+  useEffect(() => {
+    axios
+      .get<AskExamples>(`${AI_BASE}/ask/examples`)
+      .then((res) => setExamples(res.data.questions ?? []))
+      .catch(() => setExamples([]))
+  }, [])
 
-  const handleAsk = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!query.trim()) return
+  const ask = async (question: string) => {
+    if (!question.trim()) return
     setLoading(true)
     setError(null)
     try {
-      const res = await axios.post<AskResponse>(`${AI_BASE}/ask`, { query, top_k: 5 })
+      const res = await axios.post<AskResponse>(`${AI_BASE}/ask`, { query: question, top_k: 5 })
       setResult(res.data)
     } catch {
       setError('Unable to reach the AI service. Make sure it is running.')
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleAsk = (e: React.FormEvent) => {
+    e.preventDefault()
+    void ask(query)
+  }
+
+  const askExample = (question: string) => {
+    setQuery(question)
+    void ask(question)
   }
 
   return (
@@ -51,6 +69,23 @@ export default function AskPanel() {
         </Button>
       </form>
 
+      {examples.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-slate-500">Try:</span>
+          {examples.map((example) => (
+            <button
+              key={example}
+              type="button"
+              onClick={() => askExample(example)}
+              disabled={loading}
+              className="text-xs rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-violet-700 hover:bg-violet-100 disabled:opacity-50"
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+      )}
+
       {loading && (
         <div className="flex justify-center py-6">
           <Spinner />
@@ -63,9 +98,12 @@ export default function AskPanel() {
 
       {result && !loading && (
         <div className="mt-4 space-y-3">
-          <div className="bg-violet-50 rounded-lg p-4 text-sm text-slate-700 leading-relaxed">
+          <div className="bg-violet-50 rounded-lg p-4 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
             {result.answer}
           </div>
+          {result.note && (
+            <p className="text-xs text-slate-500">{result.note}</p>
+          )}
           {result.listings.length > 0 && (
             <div>
               <p className="text-xs font-medium text-slate-500 mb-2">Relevant listings cited:</p>

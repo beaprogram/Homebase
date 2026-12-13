@@ -52,6 +52,14 @@ export interface AskResponse {
   answer: string
   listings: Listing[]
   query_time_ms: number
+  /** "cached" answers come from the public demo; "unavailable" means the demo cannot answer. */
+  answer_source?: 'live' | 'cached' | 'unavailable'
+  note?: string | null
+}
+
+export interface AskExamples {
+  demo_mode: boolean
+  questions: string[]
 }
 
 export const TORONTO_NEIGHBOURHOODS = [
