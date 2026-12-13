@@ -1,9 +1,8 @@
-databases:
-  - name: homebase-db
-    databaseName: homebase
-    user: homebase
-    plan: free
-
+# Free public demo on Render. The database is Neon's free PostgreSQL rather than Render's: pgvector
+# is included and it does not expire after 30 days. Database credentials and the two public service
+# URLs the frontend is built with are entered once in the Render dashboard (sync: false); the README's
+# Deployment section lists them. Free services sleep after 15 minutes without traffic, so the first
+# request after a quiet spell waits for a cold start.
 services:
   - type: web
     name: homebase-backend
@@ -13,28 +12,35 @@ services:
     plan: free
     healthCheckPath: /actuator/health
     envVars:
-      - key: DB_HOST
-        fromDatabase:
-          name: homebase-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: homebase-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: homebase-db
-          property: database
-      - key: DB_USER
-        fromDatabase:
-          name: homebase-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: homebase-db
-          property: password
+      # jdbc:postgresql://<neon host>/<database>?sslmode=require
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
       - key: JWT_SECRET
         generateValue: true
+      # The free plan has 512 MB: give the heap most of it, use the small collector, keep few connections.
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Xss512k
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+
+  - type: web
+    name: homebase-ai
+    runtime: docker
+    # The demo image: example questions with cached answers and a live pgvector search, no PyTorch.
+    dockerfilePath: ai-service/Dockerfile.demo
+    dockerContext: ai-service
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      # postgresql://<user>:<password>@<neon host>/<database>?sslmode=require
+      - key: DATABASE_URL
+        sync: false
 
   - type: web
     name: homebase-frontend
@@ -54,38 +60,9 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      # The public URLs Render assigns the two services above, without a trailing slash,
+      # for example https://homebase-backend-xxxx.onrender.com
       - key: VITE_API_BASE_URL
-        value: https://homebase-backend.onrender.com
+        sync: false
       - key: VITE_AI_SERVICE_URL
-        value: https://homebase-ai.onrender.com
-
-  - type: web
-    name: homebase-ai
-    runtime: docker
-    dockerfilePath: ai-service/Dockerfile
-    dockerContext: ai-service
-    plan: free
-    healthCheckPath: /health
-    envVars:
-      - key: DB_HOST
-        fromDatabase:
-          name: homebase-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: homebase-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: homebase-db
-          property: database
-      - key: DB_USER
-        fromDatabase:
-          name: homebase-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: homebase-db
-          property: password
-      - key: ANTHROPIC_API_KEY
         sync: false
