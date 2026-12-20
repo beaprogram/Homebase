@@ -8,7 +8,9 @@ Toronto housing search that combines structured filters, saved listings and natu
 
 ## Live demo
 
-The [public frontend preview](https://homebase-frontend-54zw.onrender.com) shows the interface. It is the interface only: listings, sign-in and AI answers need the backend, database and AI service, which did not respond when checked on December 19, 2026. The Docker Compose setup below is the reproducible way to evaluate the complete stack.
+**[Open the demo](https://homebase-frontend-54zw.onrender.com)** to search the 20 seeded listings, filter them, create a throwaway account and save listings. It sleeps when idle, so the first visit can take about two minutes.
+
+The demo runs the real Spring Boot backend on an in-memory database, so accounts and saved listings disappear when it restarts. AI questions are not part of it, because they need PostgreSQL with pgvector. The Docker Compose setup below runs the complete stack.
 
 ![Homebase search page with the AI question box, filters and 20 seeded Toronto listings](docs/images/search-results.jpg)
 
@@ -27,7 +29,8 @@ The [public frontend preview](https://homebase-frontend-54zw.onrender.com) shows
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 44 passing in CI: 20 JUnit and Mockito backend tests, 6 Vitest frontend tests, 12 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 67 passing in CI: 32 backend tests, 13 Vitest frontend tests, 16 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
+| Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile; they need the full stack and are not yet run in CI | [playwright/tests](playwright/tests) |
 
@@ -76,13 +79,13 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 ## Tests
 
 ```bash
-cd backend && mvn test                                                   # 20 tests
-cd frontend && npm ci && npm test && npm run build                       # 6 tests
-cd ai-service && pip install -r requirements.txt && python -m pytest     # 12 tests
+cd backend && mvn test                                                   # 32 tests, needs Docker
+cd frontend && npm ci && npm test && npm run build                       # 13 tests
+cd ai-service && pip install -r requirements.txt && python -m pytest     # 16 tests
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current verified count: **44 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
+Current verified count: **67 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
 
 ## Tech stack
 
@@ -92,7 +95,7 @@ Current verified count: **44 tests**, passing in [CI](.github/workflows/ci.yml) 
 | Backend | Java 21, Spring Boot 3.3, Spring Data JPA, Spring Security, OpenAPI |
 | AI service | Python 3.12, FastAPI, sentence-transformers, Anthropic API |
 | Data | PostgreSQL 16, pgvector, Flyway, dbt, Prefect, Streamlit |
-| Testing | JUnit, Mockito, Vitest, Testing Library, pytest, Playwright |
+| Testing | JUnit, Mockito, Testcontainers, Vitest, Testing Library, pytest, Playwright |
 | Delivery | Docker, Docker Compose, GitHub Actions, Render, Terraform |
 
 ## Project structure
@@ -124,7 +127,7 @@ DELETE /api/saved-listings/{listingId}
 POST   /ask                    # AI service
 ```
 
-The running backend serves the full OpenAPI contract at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
+The running backend serves the full OpenAPI contract at `/api-docs` and Swagger UI at `/swagger-ui.html`.
 
 ## Data and analytics
 
@@ -142,15 +145,19 @@ dbt test
 
 ## Deployment
 
-`render.yaml` defines the Spring Boot service, the FastAPI service in demo mode, and a static frontend. The database is external: Neon's free PostgreSQL, which includes pgvector. Enter the database connection details and the two public service URLs (`VITE_API_BASE_URL` and `VITE_AI_SERVICE_URL`) in the Render dashboard, then check every health endpoint before sharing the site as a live demo.
+`render.yaml` deploys two free services: the Spring Boot API with its `demo` profile, and the static frontend.
+
+**Why the demo has no database service.** It used Render's free PostgreSQL, which expires after 30 days. When it did, the backend could not start, and the page waited on it without an error. The `demo` profile applies the same Flyway migrations to an in-memory H2 database instead. The cost is that demo accounts do not persist and that H2 is not PostgreSQL, which is why the same integration tests run on both.
+
+For a deployment that keeps data, leave the `demo` profile off and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` and `JWT_SECRET` for a PostgreSQL database with pgvector.
 
 `infra/` contains Terraform for an Azure reference architecture. Review `terraform plan`, cost, credentials and the target subscription before any `terraform apply`.
 
 ## Limitations
 
-- The public frontend preview is not proof that the backing services are healthy.
+- The public demo runs without PostgreSQL and without the AI service, and it forgets accounts on restart.
 - The AI answer path needs an Anthropic API key and generated embeddings.
-- Semantic search returns the nearest listings with no minimum similarity. If the vector query fails, the service falls back to unranked listings, so an unrelated result is possible.
+- Semantic search returns the nearest listings with no minimum similarity, so a weak match is possible. If the search itself fails, the service answers `503` instead of guessing.
 - The Prefect flow and Azure infrastructure exist as code and are not running as public infrastructure.
 - The Playwright suite needs the full local stack and is not part of CI yet.
 

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { isAxiosError } from 'axios'
 import Layout from './components/layout/Layout'
 import HomePage from './pages/HomePage'
 import ListingDetailPage from './pages/ListingDetailPage'
@@ -10,7 +11,12 @@ import { useAuthStore } from './store/authStore'
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { retry: 1, staleTime: 60_000 },
+    queries: {
+      // One retry for a dropped connection, none after a timeout: the visitor has already waited long
+      // enough to be told, and can retry from the page.
+      retry: (failures, error) => failures < 1 && !(isAxiosError(error) && error.code === 'ECONNABORTED'),
+      staleTime: 60_000,
+    },
   },
 })
 
