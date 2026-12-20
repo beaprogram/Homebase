@@ -6,7 +6,8 @@
 # spell. The AI service is not part of this profile: it needs PostgreSQL with pgvector.
 spring:
   datasource:
-    url: jdbc:h2:mem:homebase;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    # INIT adds the one PostgreSQL type name in the migrations that H2 does not know.
+    url: jdbc:h2:mem:homebase;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;INIT=CREATE DOMAIN IF NOT EXISTS timestamptz AS TIMESTAMP WITH TIME ZONE
     username: sa
     password: ""
   jpa:
