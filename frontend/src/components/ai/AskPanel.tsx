@@ -6,7 +6,30 @@ import Spinner from '../ui/Spinner'
 
 const AI_BASE = import.meta.env.VITE_AI_SERVICE_URL ?? ''
 
+// Set to "false" for a deployment without the AI service, such as the free public demo.
+const ASK_ENABLED = import.meta.env.VITE_ASK_ENABLED !== 'false'
+
 export default function AskPanel() {
+  return ASK_ENABLED ? <AskForm /> : <AskUnavailable />
+}
+
+function AskUnavailable() {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 p-5 text-sm text-slate-600">
+      <h2 className="font-semibold text-slate-800 mb-1">Ask HomeBase AI</h2>
+      <p>
+        Questions in plain language need the AI service, which this free demo does not run. Search and
+        filters below work, and the{' '}
+        <a className="text-primary-600 hover:underline" href="https://github.com/beaprogram/Homebase#quick-start">
+          full stack runs locally with Docker
+        </a>
+        .
+      </p>
+    </div>
+  )
+}
+
+function AskForm() {
   const [query, setQuery] = useState('')
   const [result, setResult] = useState<AskResponse | null>(null)
   const [loading, setLoading] = useState(false)

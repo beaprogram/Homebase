@@ -1,0 +1,19 @@
+# The free public demo. The same application, migrations and seed listings run on an in-memory
+# database inside the process, so the demo needs no database service. Free hosted databases expire,
+# and when the last one did, the backend could no longer start.
+#
+# Accounts and saved listings last until the instance restarts, which a free host does after a quiet
+# spell. The AI service is not part of this profile: it needs PostgreSQL with pgvector.
+spring:
+  datasource:
+    url: jdbc:h2:mem:homebase;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      # Flyway still creates the schema. H2 reports some column types differently from PostgreSQL, so
+      # comparing them with the entities is left to the PostgreSQL integration test.
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect

@@ -8,7 +8,7 @@ import AskPanel from '../components/ai/AskPanel'
 
 export default function HomePage() {
   const [params, setParams] = useState<SearchParams>({ page: 0, size: 18 })
-  const { data, isLoading } = useListings(params)
+  const { data, isLoading, isError, refetch } = useListings(params)
 
   const handleSearch = (newParams: SearchParams) =>
     setParams((prev) => ({ ...prev, ...newParams, size: prev.size }))
@@ -51,6 +51,8 @@ export default function HomePage() {
             <ListingGrid
               listings={data?.content ?? []}
               isLoading={isLoading}
+              isError={isError}
+              onRetry={() => void refetch()}
               totalElements={data?.totalElements}
             />
 

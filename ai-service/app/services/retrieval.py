@@ -1,14 +1,27 @@
-import json
+import logging
+from contextlib import closing
+
 import psycopg2
+
 from ..config import settings
 from ..models.schemas import ListingResult
 
+logger = logging.getLogger(__name__)
+
+
+class RetrievalUnavailable(Exception):
+    """The listings could not be searched, so a question cannot be answered from them."""
+
 
 def retrieve_listings(embedding: list[float], top_k: int = 5) -> list[ListingResult]:
-    conn = psycopg2.connect(settings.database_url)
+    """The listings nearest to the embedding, closest first.
+
+    There is deliberately no unranked fallback. Listings that were not matched to the question would
+    reach the model as if they were evidence, and the answer would cite them.
+    """
+    vector_str = "[" + ",".join(str(v) for v in embedding) + "]"
     try:
-        with conn.cursor() as cur:
-            vector_str = "[" + ",".join(str(v) for v in embedding) + "]"
+        with closing(psycopg2.connect(settings.database_url, connect_timeout=10)) as conn, conn.cursor() as cur:
             cur.execute(
                 """
                 SELECT id, title, neighbourhood, price, type, description
@@ -20,16 +33,10 @@ def retrieve_listings(embedding: list[float], top_k: int = 5) -> list[ListingRes
                 (vector_str, top_k),
             )
             rows = cur.fetchall()
-    except Exception:
-        # Fall back to simple text search when pgvector isn't available
-        with conn.cursor() as cur:
-            cur.execute(
-                "SELECT id, title, neighbourhood, price, type, description FROM listings LIMIT %s",
-                (top_k,),
-            )
-            rows = cur.fetchall()
-    finally:
-        conn.close()
+    except psycopg2.Error as error:
+        # The cause belongs in the log, not in the response: it can name hosts and users.
+        logger.exception("Listing retrieval failed")
+        raise RetrievalUnavailable from error
 
     return [
         ListingResult(

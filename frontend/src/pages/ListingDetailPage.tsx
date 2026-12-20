@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useListing } from '../hooks/useListings'
 import { useSaveListing, useUnsaveListing, useSavedListings } from '../hooks/useSavedListings'
@@ -21,7 +22,11 @@ export default function ListingDetailPage() {
   if (isLoading) return <div className="flex justify-center py-32"><Spinner size="lg" /></div>
   if (error || !listing) return (
     <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-      <p className="text-slate-500">Listing not found.</p>
+      <p className="text-slate-500">
+        {isAxiosError(error) && error.response?.status === 404
+          ? 'Listing not found.'
+          : 'This listing could not be loaded. Please try again in a moment.'}
+      </p>
       <Button variant="secondary" className="mt-4" onClick={() => navigate('/')}>Back to search</Button>
     </div>
   )

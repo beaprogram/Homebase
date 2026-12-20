@@ -19,6 +19,9 @@ import java.math.BigDecimal;
 @Transactional(readOnly = true)
 public class ListingService {
 
+    /** The endpoint is public, so a caller must not be able to ask for the whole table in one page. */
+    static final int MAX_PAGE_SIZE = 100;
+
     private final ListingRepository listingRepository;
 
     public Page<ListingDto> search(
@@ -34,7 +37,7 @@ public class ListingService {
                 ? Listing.ListingType.valueOf(type.toUpperCase())
                 : null;
 
-        PageRequest pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        PageRequest pageable = PageRequest.of(page, Math.min(size, MAX_PAGE_SIZE), Sort.by("createdAt").descending());
 
         return listingRepository
                 .findAll(ListingSpec.withFilters(neighbourhood, listingType, minPrice, maxPrice, minBedrooms), pageable)

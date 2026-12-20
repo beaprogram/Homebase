@@ -1,13 +1,15 @@
 import time
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from ..config import settings
 from ..models.schemas import AskRequest, AskResponse, ExamplesResponse
 from ..services import demo
 from ..services.embedding import embed_text
-from ..services.retrieval import retrieve_listings
+from ..services.retrieval import RetrievalUnavailable, retrieve_listings
 from ..services.llm import ask_claude
 
 router = APIRouter()
+
+NO_LISTINGS = "No listings are available to search yet, so there is nothing to base an answer on."
 
 UNMATCHED_IN_DEMO = (
     "This free demo runs without the embedding model and without a Claude API key, so it answers "
@@ -20,13 +22,10 @@ UNMATCHED_IN_DEMO = (
 async def ask(request: AskRequest) -> AskResponse:
     start = time.perf_counter()
 
-    if settings.demo_mode:
-        response = _answer_from_demo(request.query)
-    else:
-        embedding = embed_text(request.query)
-        listings = retrieve_listings(embedding, request.top_k)
-        answer = ask_claude(request.query, listings)
-        response = AskResponse(answer=answer, listings=listings, query_time_ms=0)
+    try:
+        response = _answer_from_demo(request.query) if settings.demo_mode else _answer_live(request)
+    except RetrievalUnavailable as error:
+        raise HTTPException(503, "Listing search is unavailable right now. Please try again later.") from error
 
     response.query_time_ms = round((time.perf_counter() - start) * 1000, 1)
     return response
@@ -39,6 +38,13 @@ async def examples() -> ExamplesResponse:
         return ExamplesResponse(demo_mode=False, questions=[])
     answers = demo.load(path)
     return ExamplesResponse(demo_mode=settings.demo_mode, questions=[e.question for e in answers.examples])
+
+
+def _answer_live(request: AskRequest) -> AskResponse:
+    listings = retrieve_listings(embed_text(request.query), request.top_k)
+    # With nothing to ground an answer in, the model could only invent one.
+    answer = ask_claude(request.query, listings) if listings else NO_LISTINGS
+    return AskResponse(answer=answer, listings=listings, query_time_ms=0)
 
 
 def _answer_from_demo(query: str) -> AskResponse:

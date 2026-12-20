@@ -2,6 +2,9 @@ import axios from 'axios'
 
 const client = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? '/',
+  // Long enough for a sleeping free-tier backend to start, but not endless: without a limit, a backend
+  // that never answers leaves the page on its loading state for good.
+  timeout: 150_000,
   headers: { 'Content-Type': 'application/json' },
 })
 
