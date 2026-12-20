@@ -29,7 +29,7 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 64 passing in CI: 32 backend tests, 10 Vitest frontend tests, 16 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 67 passing in CI: 32 backend tests, 13 Vitest frontend tests, 16 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
 | Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile; they need the full stack and are not yet run in CI | [playwright/tests](playwright/tests) |
@@ -80,12 +80,12 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 
 ```bash
 cd backend && mvn test                                                   # 32 tests, needs Docker
-cd frontend && npm ci && npm test && npm run build                       # 10 tests
+cd frontend && npm ci && npm test && npm run build                       # 13 tests
 cd ai-service && pip install -r requirements.txt && python -m pytest     # 16 tests
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current verified count: **64 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
+Current verified count: **67 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
 
 ## Tech stack
 

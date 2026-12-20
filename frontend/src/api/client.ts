@@ -1,4 +1,5 @@
-import axios from 'axios'
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
+import { useAuthStore } from '../store/authStore'
 
 const client = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? '/',
@@ -8,24 +9,29 @@ const client = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-client.interceptors.request.use((config) => {
-  const token = localStorage.getItem('hb_token')
-  if (token) {
+// Browsing and signing in are public. Sending a stored token with them would let an old session break
+// pages that need no account.
+const needsAccount = (config?: InternalAxiosRequestConfig) =>
+  config?.url?.startsWith('/api/saved-listings') ?? false
+
+export const attachToken = (config: InternalAxiosRequestConfig) => {
+  const { token } = useAuthStore.getState()
+  if (token && needsAccount(config)) {
     config.headers.Authorization = `Bearer ${token}`
   }
   return config
-})
+}
 
-client.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    if (err.response?.status === 401) {
-      localStorage.removeItem('hb_token')
-      localStorage.removeItem('hb_user')
-      window.location.href = '/login'
-    }
-    return Promise.reject(err)
-  },
-)
+// The API answers 403, not 401, when a token is missing, expired or no longer valid.
+export const endExpiredSession = (err: AxiosError) => {
+  const status = err.response?.status
+  if (needsAccount(err.config) && (status === 401 || status === 403)) {
+    useAuthStore.getState().logout()
+  }
+  return Promise.reject(err)
+}
+
+client.interceptors.request.use(attachToken)
+client.interceptors.response.use((res) => res, endExpiredSession)
 
 export default client

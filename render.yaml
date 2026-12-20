@@ -16,8 +16,9 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: demo
+      # A new signing key at each start. Demo accounts live in memory, so a token must not outlast them.
       - key: JWT_SECRET
-        generateValue: true
+        value: ${random.value}${random.value}
       # The free plan has 512 MB: give the heap most of it, use the small collector, keep few connections.
       - key: JAVA_TOOL_OPTIONS
         value: -XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Xss512k
