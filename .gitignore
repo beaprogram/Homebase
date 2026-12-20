@@ -4,7 +4,8 @@ target/
 *.jar
 *.war
 *.ear
-.mvn/
+backend/.mvn/*
+!backend/.mvn/maven.config
 mvnw
 mvnw.cmd
 
