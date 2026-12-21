@@ -56,6 +56,9 @@ jobs:
           cache-dependency-path: ai-service/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest
+      # Runs the real embedding model on 30 labelled queries; results are printed in this log.
+      - name: Retrieval evaluation
+        run: python -m eval.retrieval_eval
 
   ingestion:
     name: Ingestion tests

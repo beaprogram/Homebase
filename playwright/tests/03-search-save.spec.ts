@@ -59,8 +59,9 @@ test.describe('Search filters', () => {
     await page.getByLabel('Neighbourhood').selectOption('Annex')
     await page.getByRole('button', { name: 'Search' }).click()
     await page.waitForTimeout(500)
-    // Either results contain "Annex" or no listings found
-    const annexBadges = page.getByText('Annex')
+    // Either results contain "Annex" or no listings found. Look inside the listing cards: the
+    // neighbourhood dropdown also contains the word.
+    const annexBadges = page.locator('[href^="/listings/"]').filter({ hasText: 'Annex' })
     const emptyState = page.getByText('No listings found')
     await expect(annexBadges.first().or(emptyState)).toBeVisible({ timeout: 8_000 })
   })

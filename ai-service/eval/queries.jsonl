@@ -1,0 +1,30 @@
+{"id": "q01", "category": "neighbourhood", "query": "apartment in the Annex", "relevant": ["Bright 1BR in the Annex", "Annex Victorian Semi-Detached"]}
+{"id": "q02", "category": "neighbourhood", "query": "places in Leaside", "relevant": ["Spacious 3BR Family Home Leaside", "Detached Home Leaside"]}
+{"id": "q03", "category": "neighbourhood", "query": "something in Scarborough", "relevant": ["Affordable 2BR Scarborough", "Scarborough Bungalow"]}
+{"id": "q04", "category": "neighbourhood", "query": "North York listings", "relevant": ["Classic 2BR North York", "North York Condo Yonge Sheppard"]}
+{"id": "q05", "category": "neighbourhood", "query": "live near Queen Street East cafes in Leslieville", "relevant": ["Cozy Studio in Leslieville"]}
+{"id": "q06", "category": "neighbourhood", "query": "home in Forest Hill", "relevant": ["Detached 4BR Forest Hill"]}
+{"id": "q07", "category": "neighbourhood", "query": "Roncesvalles village rental", "relevant": ["Roncesvalles 1BR Garden Suite"]}
+{"id": "q08", "category": "neighbourhood", "query": "unit in the Distillery District", "relevant": ["Heritage Townhouse Distillery District"]}
+{"id": "q09", "category": "amenity", "query": "apartment with in-suite laundry", "relevant": ["Modern 2BR Condo Downtown", "Etobicoke 2BR near Humber"]}
+{"id": "q10", "category": "amenity", "query": "place with a private patio", "relevant": ["Trendy 1BR Loft Trinity Bellwoods", "Roncesvalles 1BR Garden Suite"]}
+{"id": "q11", "category": "amenity", "query": "rental where my dog is allowed", "relevant": ["Beach Bungalow The Beaches"]}
+{"id": "q12", "category": "amenity", "query": "building with a concierge", "relevant": ["Executive 1BR Yorkville"]}
+{"id": "q13", "category": "amenity", "query": "utilities included in the rent", "relevant": ["Sun-filled Studio Midtown", "East York 2BR Basement Suite"]}
+{"id": "q14", "category": "amenity", "query": "house with a garage", "relevant": ["Spacious 3BR Family Home Leaside", "Detached Home Leaside"]}
+{"id": "q15", "category": "amenity", "query": "close to hiking and river trails", "relevant": ["Etobicoke 2BR near Humber"]}
+{"id": "q16", "category": "amenity", "query": "home with a wine cellar and garden", "relevant": ["Detached 4BR Forest Hill"]}
+{"id": "q17", "category": "amenity", "query": "parking included", "relevant": ["Classic 2BR North York", "Etobicoke 2BR near Humber", "Beach Bungalow The Beaches"]}
+{"id": "q18", "category": "property_type", "query": "studio apartment", "relevant": ["Cozy Studio in Leslieville", "Sun-filled Studio Midtown"]}
+{"id": "q19", "category": "property_type", "query": "industrial loft with high ceilings", "relevant": ["Trendy 1BR Loft Trinity Bellwoods"]}
+{"id": "q20", "category": "property_type", "query": "basement apartment with a separate entrance", "relevant": ["East York 2BR Basement Suite"]}
+{"id": "q21", "category": "property_type", "query": "two-storey townhouse", "relevant": ["Heritage Townhouse Distillery District"]}
+{"id": "q22", "category": "property_type", "query": "a bungalow", "relevant": ["Beach Bungalow The Beaches", "Scarborough Bungalow"]}
+{"id": "q23", "category": "paraphrase", "query": "walk to the beach and Lake Ontario", "relevant": ["Beach Bungalow The Beaches"]}
+{"id": "q24", "category": "paraphrase", "query": "high-end apartment with valet", "relevant": ["Executive 1BR Yorkville"]}
+{"id": "q25", "category": "paraphrase", "query": "good schools for my kids", "relevant": ["Spacious 3BR Family Home Leaside"]}
+{"id": "q26", "category": "paraphrase", "query": "new build condo with floor-to-ceiling glass", "relevant": ["Pre-construction 2BR Downtown"]}
+{"id": "q27", "category": "paraphrase", "query": "older house with character, fully renovated", "relevant": ["Annex Victorian Semi-Detached"]}
+{"id": "q28", "category": "structured", "query": "rentals under $1,700 a month", "relevant": ["Cozy Studio in Leslieville", "Sun-filled Studio Midtown"]}
+{"id": "q29", "category": "structured", "query": "houses for sale", "relevant": ["Detached Home Leaside", "Annex Victorian Semi-Detached", "Scarborough Bungalow"]}
+{"id": "q30", "category": "structured", "query": "four bedrooms", "relevant": ["Detached 4BR Forest Hill", "Detached Home Leaside"]}

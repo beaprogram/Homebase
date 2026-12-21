@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import type { SearchParams } from '../../types'
 import { TORONTO_NEIGHBOURHOODS } from '../../types'
 import Button from '../ui/Button'
@@ -9,6 +9,7 @@ interface SearchFiltersProps {
 }
 
 export default function SearchFilters({ onSearch, initialParams = {} }: SearchFiltersProps) {
+  const formId = useId()
   const [neighbourhood, setNeighbourhood] = useState(initialParams.neighbourhood ?? '')
   const [type, setType] = useState<SearchParams['type']>(initialParams.type ?? '')
   const [minPrice, setMinPrice] = useState(initialParams.minPrice?.toString() ?? '')
@@ -41,8 +42,9 @@ export default function SearchFilters({ onSearch, initialParams = {} }: SearchFi
       <h2 className="font-semibold text-slate-800">Filters</h2>
 
       <div>
-        <label className="block text-xs font-medium text-slate-600 mb-1">Neighbourhood</label>
+        <label htmlFor={`${formId}-neighbourhood`} className="block text-xs font-medium text-slate-600 mb-1">Neighbourhood</label>
         <select
+          id={`${formId}-neighbourhood`}
           value={neighbourhood}
           onChange={(e) => setNeighbourhood(e.target.value)}
           className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -55,13 +57,14 @@ export default function SearchFilters({ onSearch, initialParams = {} }: SearchFi
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-slate-600 mb-1">Type</label>
-        <div className="flex gap-2">
+        <span id={`${formId}-type`} className="block text-xs font-medium text-slate-600 mb-1">Type</span>
+        <div className="flex gap-2" role="group" aria-labelledby={`${formId}-type`}>
           {(['', 'RENTAL', 'SALE'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setType(t)}
+              aria-pressed={type === t}
               className={`flex-1 py-1.5 text-sm rounded-lg border transition-colors ${
                 type === t
                   ? 'bg-primary-600 text-white border-primary-600'
@@ -76,8 +79,9 @@ export default function SearchFilters({ onSearch, initialParams = {} }: SearchFi
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Min Price</label>
+          <label htmlFor={`${formId}-min-price`} className="block text-xs font-medium text-slate-600 mb-1">Min Price</label>
           <input
+            id={`${formId}-min-price`}
             type="number"
             placeholder="$0"
             value={minPrice}
@@ -86,8 +90,9 @@ export default function SearchFilters({ onSearch, initialParams = {} }: SearchFi
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Max Price</label>
+          <label htmlFor={`${formId}-max-price`} className="block text-xs font-medium text-slate-600 mb-1">Max Price</label>
           <input
+            id={`${formId}-max-price`}
             type="number"
             placeholder="No limit"
             value={maxPrice}
@@ -98,8 +103,9 @@ export default function SearchFilters({ onSearch, initialParams = {} }: SearchFi
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-slate-600 mb-1">Min Bedrooms</label>
+        <label htmlFor={`${formId}-min-bedrooms`} className="block text-xs font-medium text-slate-600 mb-1">Min Bedrooms</label>
         <select
+          id={`${formId}-min-bedrooms`}
           value={minBedrooms}
           onChange={(e) => setMinBedrooms(e.target.value)}
           className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
