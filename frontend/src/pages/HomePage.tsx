@@ -34,20 +34,14 @@ export default function HomePage() {
           <AskPanel />
         </div>
 
-        {/* Content grid */}
-        <div className="flex gap-8">
-          {/* Sidebar filters */}
-          <aside className="hidden lg:block w-64 shrink-0">
+        {/* Content grid: filters beside the results on wide screens, above them on narrow ones */}
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-8">
+          <aside className="w-full lg:w-64 shrink-0">
             <SearchFilters onSearch={handleSearch} initialParams={params} />
           </aside>
 
           {/* Listings */}
           <div className="flex-1 min-w-0">
-            {/* Mobile filters */}
-            <div className="lg:hidden mb-4">
-              <SearchFilters onSearch={handleSearch} initialParams={params} />
-            </div>
-
             <ListingGrid
               listings={data?.content ?? []}
               isLoading={isLoading}

@@ -29,11 +29,11 @@ test.describe('Home page', () => {
     // Click "Rental" filter button
     await page.getByRole('button', { name: 'Rental' }).click()
     await page.getByRole('button', { name: 'Search' }).click()
-    // Only RENTAL badges should appear
-    const badges = page.getByText('Rental')
-    await expect(badges.first()).toBeVisible({ timeout: 8_000 })
-    const saleCount = await page.getByText('For Sale').count()
-    expect(saleCount).toBe(0)
+    // Only rental listings should remain. Look inside the listing cards: the filter itself has
+    // buttons labelled "Rental" and "For Sale".
+    const cards = page.locator('[href^="/listings/"]')
+    await expect(cards.filter({ hasText: 'Rental' }).first()).toBeVisible({ timeout: 8_000 })
+    await expect(cards.filter({ hasText: 'For Sale' })).toHaveCount(0)
   })
 
   test('pagination controls work when there are multiple pages', async ({ page }) => {

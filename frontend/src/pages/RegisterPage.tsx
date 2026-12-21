@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { register as registerApi } from '../api/auth'
 import { useAuthStore } from '../store/authStore'
 import Button from '../components/ui/Button'
-import { useState } from 'react'
+import { useState, useId } from 'react'
 
 interface RegisterForm {
   name: string
@@ -12,6 +12,7 @@ interface RegisterForm {
 }
 
 export default function RegisterPage() {
+  const formId = useId()
   const navigate = useNavigate()
   const { login } = useAuthStore()
   const [serverError, setServerError] = useState<string | null>(null)
@@ -38,8 +39,9 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Name</label>
+              <label htmlFor={`${formId}-name`} className="block text-sm font-medium text-slate-700 mb-1">Name</label>
               <input
+                id={`${formId}-name`}
                 {...register('name', { required: 'Name is required', minLength: { value: 2, message: 'Min 2 characters' } })}
                 className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="Jane Smith"
@@ -48,8 +50,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+              <label htmlFor={`${formId}-email`} className="block text-sm font-medium text-slate-700 mb-1">Email</label>
               <input
+                id={`${formId}-email`}
                 type="email"
                 {...register('email', { required: 'Email is required' })}
                 className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -59,8 +62,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+              <label htmlFor={`${formId}-password`} className="block text-sm font-medium text-slate-700 mb-1">Password</label>
               <input
+                id={`${formId}-password`}
                 type="password"
                 {...register('password', { required: 'Password is required', minLength: { value: 8, message: 'Min 8 characters' } })}
                 className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"

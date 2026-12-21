@@ -2,6 +2,7 @@ package com.homebase.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.homebase.security.JwtUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -36,6 +37,7 @@ abstract class ListingWorkflow {
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
+    @Autowired JwtUtil jwtUtil;
 
     @Test
     void seededListingsAreReturned() throws Exception {
@@ -96,6 +98,17 @@ abstract class ListingWorkflow {
     @Test
     void savedListingsNeedAnAccount() throws Exception {
         mvc.perform(get("/api/saved-listings")).andExpect(status().is4xxClientError());
+    }
+
+    @Test
+    void aTokenForAnAccountThatNoLongerExistsIsTreatedAsSignedOut() throws Exception {
+        // What a browser still holds after the in-memory demo database restarts empty.
+        String orphan = jwtUtil.generateToken("deleted-" + UUID.randomUUID() + "@example.com");
+
+        mvc.perform(get("/api/listings").header("Authorization", "Bearer " + orphan))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/saved-listings").header("Authorization", "Bearer " + orphan))
+                .andExpect(status().is4xxClientError());
     }
 
     private String register() throws Exception {

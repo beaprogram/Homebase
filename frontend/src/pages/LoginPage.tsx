@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../api/auth'
 import { useAuthStore } from '../store/authStore'
 import Button from '../components/ui/Button'
-import { useState } from 'react'
+import { useState, useId } from 'react'
 
 interface LoginForm {
   email: string
@@ -11,6 +11,7 @@ interface LoginForm {
 }
 
 export default function LoginPage() {
+  const formId = useId()
   const navigate = useNavigate()
   const { login: storeLogin } = useAuthStore()
   const [serverError, setServerError] = useState<string | null>(null)
@@ -36,8 +37,9 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+              <label htmlFor={`${formId}-email`} className="block text-sm font-medium text-slate-700 mb-1">Email</label>
               <input
+                id={`${formId}-email`}
                 type="email"
                 {...register('email', { required: 'Email is required' })}
                 className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -47,8 +49,9 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+              <label htmlFor={`${formId}-password`} className="block text-sm font-medium text-slate-700 mb-1">Password</label>
               <input
+                id={`${formId}-password`}
                 type="password"
                 {...register('password', { required: 'Password is required' })}
                 className="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
