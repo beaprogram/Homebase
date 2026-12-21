@@ -29,10 +29,11 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 67 passing in CI: 32 backend tests, 13 Vitest frontend tests, 16 pytest AI service tests, 6 pytest ingestion tests | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 104 passing in CI: 37 backend tests, 16 Vitest frontend tests, 20 pytest AI service tests, 6 pytest ingestion tests and 25 Playwright browser tests | [CI workflow](.github/workflows/ci.yml) |
 | Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
-| End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile; they need the full stack and are not yet run in CI | [playwright/tests](playwright/tests) |
+| End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile, run in CI against the backend's demo profile | [playwright/tests](playwright/tests) |
+| Retrieval quality | On 30 hand-labelled queries over the 20 seeded listings: Recall@3 0.87, MRR 0.84, nDCG@5 0.85 with all-MiniLM-L6-v2. Queries with numeric limits ("under $1,700") do worst: Recall@3 0.56, because the search is semantic only | [ai-service/eval](ai-service/eval/retrieval_eval.py) |
 
 No retrieval-quality or latency measurements have been taken yet.
 
@@ -79,13 +80,13 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 ## Tests
 
 ```bash
-cd backend && mvn test                                                   # 32 tests, needs Docker
-cd frontend && npm ci && npm test && npm run build                       # 13 tests
-cd ai-service && pip install -r requirements.txt && python -m pytest     # 16 tests
+cd backend && mvn test                                                   # 37 tests, needs Docker
+cd frontend && npm ci && npm test && npm run build                       # 16 tests
+cd ai-service && pip install -r requirements.txt && python -m pytest     # 20 tests
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current verified count: **67 tests**, passing in [CI](.github/workflows/ci.yml) on every push and pull request. The [Playwright suite](playwright/README.md) runs against a full local stack.
+Current verified count: **104 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the retrieval evaluation (`python -m eval.retrieval_eval` in `ai-service/`) and prints its results in the log.
 
 ## Tech stack
 
