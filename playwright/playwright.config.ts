@@ -19,11 +19,13 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: ['**/*mobile.spec.ts'],
     },
     {
       name: 'Mobile Chrome',
       use: { ...devices['Pixel 5'] },
-      testMatch: ['**/mobile.spec.ts'],
+      // The old pattern '**/mobile.spec.ts' matched no file, so the mobile tests ran on desktop.
+      testMatch: ['**/*mobile.spec.ts'],
     },
   ],
 })
