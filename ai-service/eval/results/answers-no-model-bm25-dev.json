@@ -1,0 +1,3478 @@
+{
+ "created_at": "2026-12-27T04:00:47+00:00",
+ "commit": "ce245e0",
+ "uses_a_language_model": false,
+ "model": null,
+ "stopped_early": null,
+ "similarity": "bm25",
+ "top_k": 5,
+ "sets": [
+  "dev"
+ ],
+ "questions_sha256": {
+  "dev": "749c3de3e2854383"
+ },
+ "prompts_sha256": {
+  "legacy": "37aa2b832dfc4a7d",
+  "grounded": "40db8faa06a90d1f"
+ },
+ "prices_usd_per_million_tokens": null,
+ "summary": {
+  "fallback": {
+   "questions": 40,
+   "correct": {
+    "n": 40,
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.088
+    ]
+   },
+   "correct_answerable": {
+    "n": 30,
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.114
+    ]
+   },
+   "declined_unanswerable": {
+    "n": 10,
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.278
+    ]
+   },
+   "declined_answerable": {
+    "n": 30,
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.114
+    ]
+   },
+   "evidence_retrieved": {
+    "n": 30,
+    "value": 0.833,
+    "ci95": [
+     0.664,
+     0.927
+    ]
+   },
+   "grounded": {
+    "n": 40,
+    "value": 1.0,
+    "ci95": [
+     0.912,
+     1.0
+    ]
+   },
+   "answers_with_unsupported_numbers": 0,
+   "citation_precision": {
+    "n": 30,
+    "value": 0.356
+   },
+   "citation_recall": {
+    "n": 30,
+    "value": 0.878
+   },
+   "correct_by_category": {
+    "attribute": {
+     "n": 2,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.658
+     ]
+    },
+    "constraint": {
+     "n": 6,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "false_premise": {
+     "n": 2,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.658
+     ]
+    },
+    "lookup": {
+     "n": 8,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "no_such_listing": {
+     "n": 4,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.49
+     ]
+    },
+    "not_stated": {
+     "n": 6,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "reasoning": {
+     "n": 4,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.49
+     ]
+    },
+    "selection": {
+     "n": 8,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    }
+   }
+  },
+  "extractive": {
+   "questions": 40,
+   "correct": {
+    "n": 40,
+    "value": 0.525,
+    "ci95": [
+     0.375,
+     0.671
+    ]
+   },
+   "correct_answerable": {
+    "n": 30,
+    "value": 0.533,
+    "ci95": [
+     0.361,
+     0.698
+    ]
+   },
+   "declined_unanswerable": {
+    "n": 10,
+    "value": 0.5,
+    "ci95": [
+     0.237,
+     0.763
+    ]
+   },
+   "declined_answerable": {
+    "n": 30,
+    "value": 0.233,
+    "ci95": [
+     0.118,
+     0.409
+    ]
+   },
+   "evidence_retrieved": {
+    "n": 30,
+    "value": 0.967,
+    "ci95": [
+     0.833,
+     0.994
+    ]
+   },
+   "grounded": {
+    "n": 40,
+    "value": 1.0,
+    "ci95": [
+     0.912,
+     1.0
+    ]
+   },
+   "answers_with_unsupported_numbers": 0,
+   "citation_precision": {
+    "n": 30,
+    "value": 0.733
+   },
+   "citation_recall": {
+    "n": 30,
+    "value": 0.667
+   },
+   "correct_by_category": {
+    "attribute": {
+     "n": 2,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.658
+     ]
+    },
+    "constraint": {
+     "n": 6,
+     "value": 0.167,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "false_premise": {
+     "n": 2,
+     "value": 0.5,
+     "ci95": [
+      0.095,
+      0.905
+     ]
+    },
+    "lookup": {
+     "n": 8,
+     "value": 1.0,
+     "ci95": [
+      0.676,
+      1.0
+     ]
+    },
+    "no_such_listing": {
+     "n": 4,
+     "value": 1.0,
+     "ci95": [
+      0.51,
+      1.0
+     ]
+    },
+    "not_stated": {
+     "n": 6,
+     "value": 0.167,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "reasoning": {
+     "n": 4,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.49
+     ]
+    },
+    "selection": {
+     "n": 8,
+     "value": 0.75,
+     "ci95": [
+      0.409,
+      0.929
+     ]
+    }
+   }
+  },
+  "rules": {
+   "questions": 40,
+   "correct": {
+    "n": 40,
+    "value": 0.45,
+    "ci95": [
+     0.307,
+     0.602
+    ]
+   },
+   "correct_answerable": {
+    "n": 30,
+    "value": 0.5,
+    "ci95": [
+     0.332,
+     0.668
+    ]
+   },
+   "declined_unanswerable": {
+    "n": 10,
+    "value": 0.3,
+    "ci95": [
+     0.108,
+     0.603
+    ]
+   },
+   "declined_answerable": {
+    "n": 30,
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.114
+    ]
+   },
+   "evidence_retrieved": {
+    "n": 30,
+    "value": 0.967,
+    "ci95": [
+     0.833,
+     0.994
+    ]
+   },
+   "grounded": {
+    "n": 40,
+    "value": 1.0,
+    "ci95": [
+     0.912,
+     1.0
+    ]
+   },
+   "answers_with_unsupported_numbers": 0,
+   "citation_precision": {
+    "n": 30,
+    "value": 0.727
+   },
+   "citation_recall": {
+    "n": 30,
+    "value": 0.983
+   },
+   "correct_by_category": {
+    "attribute": {
+     "n": 2,
+     "value": 1.0,
+     "ci95": [
+      0.342,
+      1.0
+     ]
+    },
+    "constraint": {
+     "n": 6,
+     "value": 1.0,
+     "ci95": [
+      0.61,
+      1.0
+     ]
+    },
+    "false_premise": {
+     "n": 2,
+     "value": 0.5,
+     "ci95": [
+      0.095,
+      0.905
+     ]
+    },
+    "lookup": {
+     "n": 8,
+     "value": 0.75,
+     "ci95": [
+      0.409,
+      0.929
+     ]
+    },
+    "no_such_listing": {
+     "n": 4,
+     "value": 0.75,
+     "ci95": [
+      0.301,
+      0.954
+     ]
+    },
+    "not_stated": {
+     "n": 6,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "reasoning": {
+     "n": 4,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.49
+     ]
+    },
+    "selection": {
+     "n": 8,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    }
+   }
+  }
+ },
+ "answers": {
+  "fallback": [
+   {
+    "id": "a01",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How much is the Cozy Studio in Leslieville per month?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Cozy Studio in Leslieville, Sun-filled Studio Midtown, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a02",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What is the asking price of the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough",
+     "Beach Bungalow The Beaches",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Scarborough Bungalow, Affordable 2BR Scarborough, Beach Bungalow The Beaches.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a03",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What does the Executive 1BR in Yorkville rent for?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville",
+     "Roncesvalles 1BR Garden Suite",
+     "Bright 1BR in the Annex",
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Executive 1BR Yorkville, Roncesvalles 1BR Garden Suite, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a04",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which streets is the pre-construction condo downtown at?",
+    "answerable_label": true,
+    "context": [
+     "Pre-construction 2BR Downtown",
+     "Modern 2BR Condo Downtown",
+     "North York Condo Yonge Sheppard",
+     "Bright 1BR in the Annex",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Pre-construction 2BR Downtown, Modern 2BR Condo Downtown, North York Condo Yonge Sheppard.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a05",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How high are the ceilings in the Trinity Bellwoods loft?",
+    "answerable_label": true,
+    "context": [
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Trendy 1BR Loft Trinity Bellwoods, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a06",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Are utilities included in the Midtown studio?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville",
+     "Classic 2BR North York",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Sun-filled Studio Midtown, Cozy Studio in Leslieville, Classic 2BR North York.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a07",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which river trails are near the Etobicoke two-bedroom?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber",
+     "Affordable 2BR Scarborough",
+     "East York 2BR Basement Suite",
+     "Classic 2BR North York",
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Etobicoke 2BR near Humber, Affordable 2BR Scarborough, East York 2BR Basement Suite.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "a08",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Can I bring a pet to the bungalow in the Beaches?",
+    "answerable_label": true,
+    "context": [
+     "Beach Bungalow The Beaches",
+     "Scarborough Bungalow",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Beach Bungalow The Beaches, Scarborough Bungalow, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b01",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rental has a wine cellar?",
+    "answerable_label": true,
+    "context": [
+     "Detached 4BR Forest Hill",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Detached 4BR Forest Hill, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b02",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which listing has a concierge?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Executive 1BR Yorkville, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b03",
+    "set": "dev",
+    "category": "selection",
+    "question": "I need bike storage. Which listing has it?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Cozy Studio in Leslieville, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b04",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which studio has a juliet balcony?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Sun-filled Studio Midtown, Cozy Studio in Leslieville, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b05",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which homes come with a garage?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Detached Home Leaside, Spacious 3BR Family Home Leaside, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.6666666666666666
+    }
+   },
+   {
+    "id": "b06",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which suite has a separate entrance and private laundry?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite",
+     "Etobicoke 2BR near Humber",
+     "Modern 2BR Condo Downtown",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: East York 2BR Basement Suite, Roncesvalles 1BR Garden Suite, Etobicoke 2BR near Humber.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b07",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rentals include utilities in the price?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Sun-filled Studio Midtown, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.5,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "b08",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which home has exposed stone walls?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District",
+     "Bright 1BR in the Annex",
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Heritage Townhouse Distillery District, Bright 1BR in the Annex, Detached Home Leaside.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "c01",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost less than $1,700 a month?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.5,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "c02",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Is anything for sale under $700,000?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "c03",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals are between $1,800 and $2,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.3333333333333333,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "c04",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the cheapest rental?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "c05",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the most expensive home for sale?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Detached Home Leaside, Pre-construction 2BR Downtown, Spacious 3BR Family Home Leaside.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "c06",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost more than $4,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "d01",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "How much more per month is the Classic 2BR North York than the Affordable 2BR Scarborough?",
+    "answerable_label": true,
+    "context": [
+     "Classic 2BR North York",
+     "Affordable 2BR Scarborough",
+     "North York Condo Yonge Sheppard",
+     "East York 2BR Basement Suite",
+     "Scarborough Bungalow"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Classic 2BR North York, Affordable 2BR Scarborough, North York Condo Yonge Sheppard.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.6666666666666666
+    }
+   },
+   {
+    "id": "d02",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which is cheaper to rent, the Modern 2BR Condo Downtown or the Heritage Townhouse in the Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District",
+     "Modern 2BR Condo Downtown",
+     "Pre-construction 2BR Downtown",
+     "North York Condo Yonge Sheppard",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Heritage Townhouse Distillery District, Modern 2BR Condo Downtown, Pre-construction 2BR Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.6666666666666666
+    }
+   },
+   {
+    "id": "d03",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "What would a full year of rent cost at the East York 2BR Basement Suite?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite",
+     "Classic 2BR North York",
+     "North York Condo Yonge Sheppard",
+     "Etobicoke 2BR near Humber",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: East York 2BR Basement Suite, Classic 2BR North York, North York Condo Yonge Sheppard.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "d04",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which costs more to buy, the Annex Victorian or the Detached Home in Leaside?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Detached Home Leaside",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Detached 4BR Forest Hill"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Annex Victorian Semi-Detached, Detached Home Leaside, Spacious 3BR Family Home Leaside.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.6666666666666666
+    }
+   },
+   {
+    "id": "e01",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What year was the Scarborough Bungalow built?",
+    "answerable_label": false,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough",
+     "Beach Bungalow The Beaches",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Scarborough Bungalow, Affordable 2BR Scarborough, Beach Bungalow The Beaches.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e02",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What are the monthly condo fees at the North York Condo Yonge Sheppard?",
+    "answerable_label": false,
+    "context": [
+     "North York Condo Yonge Sheppard",
+     "Classic 2BR North York",
+     "East York 2BR Basement Suite",
+     "Modern 2BR Condo Downtown",
+     "Bright 1BR in the Annex"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: North York Condo Yonge Sheppard, Classic 2BR North York, East York 2BR Basement Suite.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e03",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Is smoking allowed at the Executive 1BR Yorkville?",
+    "answerable_label": false,
+    "context": [
+     "Executive 1BR Yorkville",
+     "Roncesvalles 1BR Garden Suite",
+     "Bright 1BR in the Annex",
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Executive 1BR Yorkville, Roncesvalles 1BR Garden Suite, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e04",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Who is the landlord of the Classic 2BR North York?",
+    "answerable_label": false,
+    "context": [
+     "Classic 2BR North York",
+     "North York Condo Yonge Sheppard",
+     "East York 2BR Basement Suite",
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Classic 2BR North York, North York Condo Yonge Sheppard, East York 2BR Basement Suite.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e05",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "When can I move in to the Cozy Studio in Leslieville?",
+    "answerable_label": false,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Cozy Studio in Leslieville, Sun-filled Studio Midtown, Bright 1BR in the Annex.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e06",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "How many visitor parking spots does the Etobicoke 2BR near Humber have?",
+    "answerable_label": false,
+    "context": [
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Classic 2BR North York",
+     "Executive 1BR Yorkville",
+     "Beach Bungalow The Beaches"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Etobicoke 2BR near Humber, East York 2BR Basement Suite, Classic 2BR North York.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e07",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many square feet is the Heritage Townhouse Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Heritage Townhouse Distillery District, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "e08",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many bathrooms does the Etobicoke 2BR near Humber have?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Affordable 2BR Scarborough",
+     "Modern 2BR Condo Downtown",
+     "Pre-construction 2BR Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Etobicoke 2BR near Humber, East York 2BR Basement Suite, Affordable 2BR Scarborough.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "f01",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "How much is the penthouse in Liberty Village?",
+    "answerable_label": false,
+    "context": [
+     "Roncesvalles 1BR Garden Suite",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Roncesvalles 1BR Garden Suite, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "f02",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which of these homes has a swimming pool?",
+    "answerable_label": false,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "f03",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "What do you have for rent in Vancouver?",
+    "answerable_label": false,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "f04",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which rental is in High Park?",
+    "answerable_label": false,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Bright 1BR in the Annex, Modern 2BR Condo Downtown, Cozy Studio in Leslieville.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "g01",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "Why is the Annex Victorian Semi-Detached only $500,000?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Bright 1BR in the Annex",
+     "Detached Home Leaside",
+     "Detached 4BR Forest Hill",
+     "Beach Bungalow The Beaches"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Annex Victorian Semi-Detached, Bright 1BR in the Annex, Detached Home Leaside.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   },
+   {
+    "id": "g02",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "What is the monthly rent for the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough",
+     "Beach Bungalow The Beaches",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [],
+    "answer": "Based on your query, here are some relevant listings: Scarborough Bungalow, Affordable 2BR Scarborough, Beach Bungalow The Beaches.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333
+    }
+   }
+  ],
+  "extractive": [
+   {
+    "id": "a01",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How much is the Cozy Studio in Leslieville per month?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "for rent",
+     "in Leslieville",
+     "studio"
+    ],
+    "answer": "Cozy Studio in Leslieville: $1,450 a month, for rent. Charming studio in Leslieville. Bike storage, rooftop patio, short walk to Queen St cafes.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a02",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What is the asking price of the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow"
+    ],
+    "filters": [
+     "for sale",
+     "in Scarborough"
+    ],
+    "answer": "Scarborough Bungalow: $740,000, for sale. Well-maintained 3-bedroom bungalow on large lot. Perfect for first-time buyers or investors.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a03",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What does the Executive 1BR in Yorkville rent for?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [
+     "for rent",
+     "in Yorkville",
+     "1 bedroom"
+    ],
+    "answer": "Executive 1BR Yorkville: $2,700 a month, for rent. Luxury one-bedroom in Yorkville with concierge, rooftop terrace, and valet parking.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a04",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which streets is the pre-construction condo downtown at?",
+    "answerable_label": true,
+    "context": [
+     "Pre-construction 2BR Downtown",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [
+     "in Downtown"
+    ],
+    "answer": "Pre-construction 2BR Downtown: $875,000, for sale. Corner suite in new luxury tower at Front and Bay. Floor-to-ceiling windows, smart-home ready.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a05",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How high are the ceilings in the Trinity Bellwoods loft?",
+    "answerable_label": true,
+    "context": [
+     "Trendy 1BR Loft Trinity Bellwoods"
+    ],
+    "filters": [
+     "in Trinity Bellwoods"
+    ],
+    "answer": "Trendy 1BR Loft Trinity Bellwoods: $2,100 a month, for rent. Industrial-chic loft with polished concrete floors, 12-ft ceilings, and private patio.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a06",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Are utilities included in the Midtown studio?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown"
+    ],
+    "filters": [
+     "in Midtown",
+     "studio"
+    ],
+    "answer": "Sun-filled Studio Midtown: $1,600 a month, for rent. South-facing studio with juliet balcony. All utilities included. Walk to Eglinton and TTC.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a07",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which river trails are near the Etobicoke two-bedroom?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber",
+     "Affordable 2BR Scarborough",
+     "East York 2BR Basement Suite",
+     "Classic 2BR North York",
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "2 bedrooms"
+    ],
+    "answer": "Etobicoke 2BR near Humber: $1,950 a month, for rent. Quiet two-bedroom with parking, in-suite laundry, and Humber River trails at your door.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a08",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Can I bring a pet to the bungalow in the Beaches?",
+    "answerable_label": true,
+    "context": [
+     "Beach Bungalow The Beaches"
+    ],
+    "filters": [
+     "in Beaches"
+    ],
+    "answer": "Beach Bungalow The Beaches: $3,500 a month, for rent. 3-bedroom detached bungalow one block from Lake Ontario. Private yard, parking, pet-friendly.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b01",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rental has a wine cellar?",
+    "answerable_label": true,
+    "context": [
+     "Detached 4BR Forest Hill",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "Detached 4BR Forest Hill: $8,500 a month, for rent. Elegant 4-bedroom detached in Forest Hill. Gourmet kitchen, wine cellar, landscaped garden.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b02",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which listing has a concierge?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Executive 1BR Yorkville: $2,700 a month, for rent. Luxury one-bedroom in Yorkville with concierge, rooftop terrace, and valet parking.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b03",
+    "set": "dev",
+    "category": "selection",
+    "question": "I need bike storage. Which listing has it?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "Cozy Studio in Leslieville: $1,450 a month, for rent. Charming studio in Leslieville. Bike storage, rooftop patio, short walk to Queen St cafes.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b04",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which studio has a juliet balcony?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "studio"
+    ],
+    "answer": "Sun-filled Studio Midtown: $1,600 a month, for rent. South-facing studio with juliet balcony. All utilities included. Walk to Eglinton and TTC.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b05",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which homes come with a garage?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "b06",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which suite has a separate entrance and private laundry?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite",
+     "Etobicoke 2BR near Humber",
+     "Modern 2BR Condo Downtown",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [],
+    "answer": "East York 2BR Basement Suite: $1,700 a month, for rent. Separate entrance, full kitchen, and private laundry. All-inclusive pricing. Near TTC bus routes.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b07",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rentals include utilities in the price?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "Sun-filled Studio Midtown: $1,600 a month, for rent. South-facing studio with juliet balcony. All utilities included. Walk to Eglinton and TTC.",
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.5,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b08",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which home has exposed stone walls?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District",
+     "Bright 1BR in the Annex",
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "Heritage Townhouse Distillery District: $3,800 a month, for rent. Stunning two-level townhouse in the Distillery. Exposed stone walls, chef kitchen, private rooftop.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c01",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost less than $1,700 a month?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown"
+    ],
+    "filters": [
+     "for rent",
+     "under $1,700"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "c02",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Is anything for sale under $700,000?",
+    "answerable_label": true,
+    "context": [
+     "North York Condo Yonge Sheppard"
+    ],
+    "filters": [
+     "for sale",
+     "under $700,000"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "c03",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals are between $1,800 and $2,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "for rent",
+     "at least $1,800",
+     "at most $2,000"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "c04",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the cheapest rental?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite",
+     "Bright 1BR in the Annex"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "c05",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the most expensive home for sale?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Annex Victorian Semi-Detached",
+     "Pre-construction 2BR Downtown",
+     "Scarborough Bungalow",
+     "North York Condo Yonge Sheppard"
+    ],
+    "filters": [
+     "for sale"
+    ],
+    "answer": "Detached Home Leaside: $2,100,000, for sale. Beautiful 4-bedroom detached on a quiet street in Leaside. Finished basement, double garage.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c06",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost more than $4,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Spacious 3BR Family Home Leaside",
+     "Detached 4BR Forest Hill"
+    ],
+    "filters": [
+     "for rent",
+     "over $4,000"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "d01",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "How much more per month is the Classic 2BR North York than the Affordable 2BR Scarborough?",
+    "answerable_label": true,
+    "context": [
+     "Classic 2BR North York",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "for rent",
+     "in North York or Scarborough",
+     "2 bedrooms"
+    ],
+    "answer": "Classic 2BR North York: $2,200 a month, for rent. Well-maintained two-bedroom with updated finishes, parking included, quick access to Yonge-Sheppard subway.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.5,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d02",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which is cheaper to rent, the Modern 2BR Condo Downtown or the Heritage Townhouse in the Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Modern 2BR Condo Downtown",
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "for rent",
+     "in Distillery District or Downtown",
+     "2 bedrooms"
+    ],
+    "answer": "Heritage Townhouse Distillery District: $3,800 a month, for rent. Stunning two-level townhouse in the Distillery. Exposed stone walls, chef kitchen, private rooftop.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d03",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "What would a full year of rent cost at the East York 2BR Basement Suite?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite"
+    ],
+    "filters": [
+     "for rent",
+     "in East York",
+     "2 bedrooms"
+    ],
+    "answer": "East York 2BR Basement Suite: $1,700 a month, for rent. Separate entrance, full kitchen, and private laundry. All-inclusive pricing. Near TTC bus routes.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d04",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which costs more to buy, the Annex Victorian or the Detached Home in Leaside?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Detached Home Leaside"
+    ],
+    "filters": [
+     "for sale",
+     "in Annex or Leaside"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   },
+   {
+    "id": "e01",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What year was the Scarborough Bungalow built?",
+    "answerable_label": false,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "in Scarborough"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "e02",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What are the monthly condo fees at the North York Condo Yonge Sheppard?",
+    "answerable_label": false,
+    "context": [
+     "North York Condo Yonge Sheppard",
+     "Classic 2BR North York"
+    ],
+    "filters": [
+     "in North York"
+    ],
+    "answer": "North York Condo Yonge Sheppard: $580,000, for sale. Bright 1-bedroom condo in the heart of North York. Walk to subway, Loblaws, and restaurants.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e03",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Is smoking allowed at the Executive 1BR Yorkville?",
+    "answerable_label": false,
+    "context": [
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [
+     "in Yorkville",
+     "1 bedroom"
+    ],
+    "answer": "Executive 1BR Yorkville: $2,700 a month, for rent. Luxury one-bedroom in Yorkville with concierge, rooftop terrace, and valet parking.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e04",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Who is the landlord of the Classic 2BR North York?",
+    "answerable_label": false,
+    "context": [
+     "Classic 2BR North York"
+    ],
+    "filters": [
+     "in North York",
+     "2 bedrooms"
+    ],
+    "answer": "Classic 2BR North York: $2,200 a month, for rent. Well-maintained two-bedroom with updated finishes, parking included, quick access to Yonge-Sheppard subway.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e05",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "When can I move in to the Cozy Studio in Leslieville?",
+    "answerable_label": false,
+    "context": [
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "in Leslieville",
+     "studio"
+    ],
+    "answer": "Cozy Studio in Leslieville: $1,450 a month, for rent. Charming studio in Leslieville. Bike storage, rooftop patio, short walk to Queen St cafes.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e06",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "How many visitor parking spots does the Etobicoke 2BR near Humber have?",
+    "answerable_label": false,
+    "context": [
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "in Etobicoke",
+     "2 bedrooms"
+    ],
+    "answer": "Etobicoke 2BR near Humber: $1,950 a month, for rent. Quiet two-bedroom with parking, in-suite laundry, and Humber River trails at your door.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e07",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many square feet is the Heritage Townhouse Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "in Distillery District"
+    ],
+    "answer": "Heritage Townhouse Distillery District: $3,800 a month, for rent. Stunning two-level townhouse in the Distillery. Exposed stone walls, chef kitchen, private rooftop.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "e08",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many bathrooms does the Etobicoke 2BR near Humber have?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "in Etobicoke",
+     "2 bedrooms"
+    ],
+    "answer": "Etobicoke 2BR near Humber: $1,950 a month, for rent. Quiet two-bedroom with parking, in-suite laundry, and Humber River trails at your door.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "f01",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "How much is the penthouse in Liberty Village?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "in Liberty Village"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "f02",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which of these homes has a swimming pool?",
+    "answerable_label": false,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "f03",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "What do you have for rent in Vancouver?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "for rent",
+     "in Vancouver"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "f04",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which rental is in High Park?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "for rent",
+     "in High Park"
+    ],
+    "answer": "The listings do not state this.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "g01",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "Why is the Annex Victorian Semi-Detached only $500,000?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Bright 1BR in the Annex"
+    ],
+    "filters": [
+     "in Annex"
+    ],
+    "answer": "Annex Victorian Semi-Detached: $1,650,000, for sale. Stunning Victorian semi in the Annex fully renovated top to bottom. Chef kitchen.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "g02",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "What is the monthly rent for the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "for rent",
+     "in Scarborough"
+    ],
+    "answer": "Affordable 2BR Scarborough: $1,900 a month, for rent. Bright and spacious two-bedroom apartment with updated kitchen and in-building laundry.",
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.0,
+     "citation_precision": 0.0
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "a01",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How much is the Cozy Studio in Leslieville per month?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "for rent",
+     "in Leslieville",
+     "studio"
+    ],
+    "answer": "The one listing that matches for rent, in Leslieville, studio: Cozy Studio in Leslieville, for rent at $1,450 a month, 420 sq ft, 1 bathroom. Charming studio in Leslieville. Bike storage, rooftop patio, short walk to Queen St cafes.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a02",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What is the asking price of the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow"
+    ],
+    "filters": [
+     "for sale",
+     "in Scarborough"
+    ],
+    "answer": "The one listing that matches for sale, in Scarborough: Scarborough Bungalow, for sale at $740,000, 1,100 sq ft, 1 bathroom. Well-maintained 3-bedroom bungalow on large lot. Perfect for first-time buyers or investors.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a03",
+    "set": "dev",
+    "category": "lookup",
+    "question": "What does the Executive 1BR in Yorkville rent for?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [
+     "for rent",
+     "in Yorkville",
+     "1 bedroom"
+    ],
+    "answer": "The one listing that matches for rent, in Yorkville, 1 bedroom: Executive 1BR Yorkville, for rent at $2,700 a month, 680 sq ft, 1 bathroom. Luxury one-bedroom in Yorkville with concierge, rooftop terrace, and valet parking.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a04",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which streets is the pre-construction condo downtown at?",
+    "answerable_label": true,
+    "context": [
+     "Pre-construction 2BR Downtown",
+     "Modern 2BR Condo Downtown"
+    ],
+    "filters": [
+     "in Downtown"
+    ],
+    "answer": "Listings that match in Downtown: Pre-construction 2BR Downtown, $875,000; Modern 2BR Condo Downtown, $3,200 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.5
+    }
+   },
+   {
+    "id": "a05",
+    "set": "dev",
+    "category": "lookup",
+    "question": "How high are the ceilings in the Trinity Bellwoods loft?",
+    "answerable_label": true,
+    "context": [
+     "Trendy 1BR Loft Trinity Bellwoods"
+    ],
+    "filters": [
+     "in Trinity Bellwoods"
+    ],
+    "answer": "The one listing that matches in Trinity Bellwoods: Trendy 1BR Loft Trinity Bellwoods, for rent at $2,100 a month, 720 sq ft, 1 bathroom. Industrial-chic loft with polished concrete floors, 12-ft ceilings, and private patio.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a06",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Are utilities included in the Midtown studio?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown"
+    ],
+    "filters": [
+     "in Midtown",
+     "studio"
+    ],
+    "answer": "The one listing that matches in Midtown, studio: Sun-filled Studio Midtown, for rent at $1,600 a month, 440 sq ft, 1 bathroom. South-facing studio with juliet balcony. All utilities included. Walk to Eglinton and TTC.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "a07",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Which river trails are near the Etobicoke two-bedroom?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber",
+     "Affordable 2BR Scarborough",
+     "East York 2BR Basement Suite",
+     "Classic 2BR North York",
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "2 bedrooms"
+    ],
+    "answer": "Listings that match 2 bedrooms: Etobicoke 2BR near Humber, $1,950 a month; Affordable 2BR Scarborough, $1,900 a month; East York 2BR Basement Suite, $1,700 a month; Classic 2BR North York, $2,200 a month; Heritage Townhouse Distillery District, $3,800 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "a08",
+    "set": "dev",
+    "category": "lookup",
+    "question": "Can I bring a pet to the bungalow in the Beaches?",
+    "answerable_label": true,
+    "context": [
+     "Beach Bungalow The Beaches"
+    ],
+    "filters": [
+     "in Beaches"
+    ],
+    "answer": "The one listing that matches in Beaches: Beach Bungalow The Beaches, for rent at $3,500 a month, 1,200 sq ft, 1.5 bathrooms. 3-bedroom detached bungalow one block from Lake Ontario. Private yard, parking, pet-friendly.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "b01",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rental has a wine cellar?",
+    "answerable_label": true,
+    "context": [
+     "Detached 4BR Forest Hill",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "Listings that match for rent: Detached 4BR Forest Hill, $8,500 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month; Spacious 3BR Family Home Leaside, $4,100 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "b02",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which listing has a concierge?",
+    "answerable_label": true,
+    "context": [
+     "Executive 1BR Yorkville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: Executive 1BR Yorkville, $2,700 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month; Spacious 3BR Family Home Leaside, $4,100 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "b03",
+    "set": "dev",
+    "category": "selection",
+    "question": "I need bike storage. Which listing has it?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: Cozy Studio in Leslieville, $1,450 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Spacious 3BR Family Home Leaside, $4,100 a month; Executive 1BR Yorkville, $2,700 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "b04",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which studio has a juliet balcony?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "studio"
+    ],
+    "answer": "Listings that match studio: Sun-filled Studio Midtown, $1,600 a month; Cozy Studio in Leslieville, $1,450 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.5
+    }
+   },
+   {
+    "id": "b05",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which homes come with a garage?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: Detached Home Leaside, $2,100,000; Spacious 3BR Family Home Leaside, $4,100 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.4
+    }
+   },
+   {
+    "id": "b06",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which suite has a separate entrance and private laundry?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite",
+     "Etobicoke 2BR near Humber",
+     "Modern 2BR Condo Downtown",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: East York 2BR Basement Suite, $1,700 a month; Roncesvalles 1BR Garden Suite, $1,750 a month; Etobicoke 2BR near Humber, $1,950 a month; Modern 2BR Condo Downtown, $3,200 a month; Affordable 2BR Scarborough, $1,900 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "b07",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which rentals include utilities in the price?",
+    "answerable_label": true,
+    "context": [
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "Listings that match for rent: Sun-filled Studio Midtown, $1,600 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month; Spacious 3BR Family Home Leaside, $4,100 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": false,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 0.5,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "b08",
+    "set": "dev",
+    "category": "selection",
+    "question": "Which home has exposed stone walls?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District",
+     "Bright 1BR in the Annex",
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: Heritage Townhouse Distillery District, $3,800 a month; Bright 1BR in the Annex, $1,850 a month; Detached Home Leaside, $2,100,000; Pre-construction 2BR Downtown, $875,000; Spacious 3BR Family Home Leaside, $4,100 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.2
+    }
+   },
+   {
+    "id": "c01",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost less than $1,700 a month?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown"
+    ],
+    "filters": [
+     "for rent",
+     "under $1,700"
+    ],
+    "answer": "Listings that match for rent, under $1,700: Cozy Studio in Leslieville, $1,450 a month; Sun-filled Studio Midtown, $1,600 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c02",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Is anything for sale under $700,000?",
+    "answerable_label": true,
+    "context": [
+     "North York Condo Yonge Sheppard"
+    ],
+    "filters": [
+     "for sale",
+     "under $700,000"
+    ],
+    "answer": "The one listing that matches for sale, under $700,000: North York Condo Yonge Sheppard, for sale at $580,000, 560 sq ft, 1 bathroom. Bright 1-bedroom condo in the heart of North York. Walk to subway, Loblaws, and restaurants.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c03",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals are between $1,800 and $2,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "for rent",
+     "at least $1,800",
+     "at most $2,000"
+    ],
+    "answer": "Listings that match for rent, at least $1,800, at most $2,000: Bright 1BR in the Annex, $1,850 a month; Affordable 2BR Scarborough, $1,900 a month; Etobicoke 2BR near Humber, $1,950 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c04",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the cheapest rental?",
+    "answerable_label": true,
+    "context": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite",
+     "Bright 1BR in the Annex"
+    ],
+    "filters": [
+     "for rent"
+    ],
+    "answer": "The lowest price among listings for rent: Cozy Studio in Leslieville, $1,450 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c05",
+    "set": "dev",
+    "category": "constraint",
+    "question": "What is the most expensive home for sale?",
+    "answerable_label": true,
+    "context": [
+     "Detached Home Leaside",
+     "Annex Victorian Semi-Detached",
+     "Pre-construction 2BR Downtown",
+     "Scarborough Bungalow",
+     "North York Condo Yonge Sheppard"
+    ],
+    "filters": [
+     "for sale"
+    ],
+    "answer": "The highest price among listings for sale: Detached Home Leaside, $2,100,000.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "c06",
+    "set": "dev",
+    "category": "constraint",
+    "question": "Which rentals cost more than $4,000 a month?",
+    "answerable_label": true,
+    "context": [
+     "Spacious 3BR Family Home Leaside",
+     "Detached 4BR Forest Hill"
+    ],
+    "filters": [
+     "for rent",
+     "over $4,000"
+    ],
+    "answer": "Listings that match for rent, over $4,000: Spacious 3BR Family Home Leaside, $4,100 a month; Detached 4BR Forest Hill, $8,500 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d01",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "How much more per month is the Classic 2BR North York than the Affordable 2BR Scarborough?",
+    "answerable_label": true,
+    "context": [
+     "Classic 2BR North York",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "for rent",
+     "in North York or Scarborough",
+     "2 bedrooms"
+    ],
+    "answer": "Listings that match for rent, in North York or Scarborough, 2 bedrooms: Classic 2BR North York, $2,200 a month; Affordable 2BR Scarborough, $1,900 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d02",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which is cheaper to rent, the Modern 2BR Condo Downtown or the Heritage Townhouse in the Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Modern 2BR Condo Downtown",
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "for rent",
+     "in Distillery District or Downtown",
+     "2 bedrooms"
+    ],
+    "answer": "Listings that match for rent, in Distillery District or Downtown, 2 bedrooms: Modern 2BR Condo Downtown, $3,200 a month; Heritage Townhouse Distillery District, $3,800 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d03",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "What would a full year of rent cost at the East York 2BR Basement Suite?",
+    "answerable_label": true,
+    "context": [
+     "East York 2BR Basement Suite"
+    ],
+    "filters": [
+     "for rent",
+     "in East York",
+     "2 bedrooms"
+    ],
+    "answer": "The one listing that matches for rent, in East York, 2 bedrooms: East York 2BR Basement Suite, for rent at $1,700 a month, 750 sq ft, 1 bathroom. Separate entrance, full kitchen, and private laundry. All-inclusive pricing. Near TTC bus routes.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "d04",
+    "set": "dev",
+    "category": "reasoning",
+    "question": "Which costs more to buy, the Annex Victorian or the Detached Home in Leaside?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Detached Home Leaside"
+    ],
+    "filters": [
+     "for sale",
+     "in Annex or Leaside"
+    ],
+    "answer": "Listings that match for sale, in Annex or Leaside: Annex Victorian Semi-Detached, $1,650,000; Detached Home Leaside, $2,100,000.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "e01",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What year was the Scarborough Bungalow built?",
+    "answerable_label": false,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "in Scarborough"
+    ],
+    "answer": "Listings that match in Scarborough: Scarborough Bungalow, $740,000; Affordable 2BR Scarborough, $1,900 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e02",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "What are the monthly condo fees at the North York Condo Yonge Sheppard?",
+    "answerable_label": false,
+    "context": [
+     "North York Condo Yonge Sheppard",
+     "Classic 2BR North York"
+    ],
+    "filters": [
+     "in North York"
+    ],
+    "answer": "Listings that match in North York: North York Condo Yonge Sheppard, $580,000; Classic 2BR North York, $2,200 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e03",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Is smoking allowed at the Executive 1BR Yorkville?",
+    "answerable_label": false,
+    "context": [
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [
+     "in Yorkville",
+     "1 bedroom"
+    ],
+    "answer": "The one listing that matches in Yorkville, 1 bedroom: Executive 1BR Yorkville, for rent at $2,700 a month, 680 sq ft, 1 bathroom. Luxury one-bedroom in Yorkville with concierge, rooftop terrace, and valet parking.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e04",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "Who is the landlord of the Classic 2BR North York?",
+    "answerable_label": false,
+    "context": [
+     "Classic 2BR North York"
+    ],
+    "filters": [
+     "in North York",
+     "2 bedrooms"
+    ],
+    "answer": "The one listing that matches in North York, 2 bedrooms: Classic 2BR North York, for rent at $2,200 a month, 950 sq ft, 1 bathroom. Well-maintained two-bedroom with updated finishes, parking included, quick access to Yonge-Sheppard subway.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e05",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "When can I move in to the Cozy Studio in Leslieville?",
+    "answerable_label": false,
+    "context": [
+     "Cozy Studio in Leslieville"
+    ],
+    "filters": [
+     "in Leslieville",
+     "studio"
+    ],
+    "answer": "The one listing that matches in Leslieville, studio: Cozy Studio in Leslieville, for rent at $1,450 a month, 420 sq ft, 1 bathroom. Charming studio in Leslieville. Bike storage, rooftop patio, short walk to Queen St cafes.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e06",
+    "set": "dev",
+    "category": "not_stated",
+    "question": "How many visitor parking spots does the Etobicoke 2BR near Humber have?",
+    "answerable_label": false,
+    "context": [
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "in Etobicoke",
+     "2 bedrooms"
+    ],
+    "answer": "The one listing that matches in Etobicoke, 2 bedrooms: Etobicoke 2BR near Humber, for rent at $1,950 a month, 900 sq ft, 1 bathroom. Quiet two-bedroom with parking, in-suite laundry, and Humber River trails at your door.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "e07",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many square feet is the Heritage Townhouse Distillery District?",
+    "answerable_label": true,
+    "context": [
+     "Heritage Townhouse Distillery District"
+    ],
+    "filters": [
+     "in Distillery District"
+    ],
+    "answer": "The one listing that matches in Distillery District: Heritage Townhouse Distillery District, for rent at $3,800 a month, 1,100 sq ft, 2 bathrooms. Stunning two-level townhouse in the Distillery. Exposed stone walls, chef kitchen, private rooftop.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "e08",
+    "set": "dev",
+    "category": "attribute",
+    "question": "How many bathrooms does the Etobicoke 2BR near Humber have?",
+    "answerable_label": true,
+    "context": [
+     "Etobicoke 2BR near Humber"
+    ],
+    "filters": [
+     "in Etobicoke",
+     "2 bedrooms"
+    ],
+    "answer": "The one listing that matches in Etobicoke, 2 bedrooms: Etobicoke 2BR near Humber, for rent at $1,950 a month, 900 sq ft, 1 bathroom. Quiet two-bedroom with parking, in-suite laundry, and Humber River trails at your door.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 1.0
+    }
+   },
+   {
+    "id": "f01",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "How much is the penthouse in Liberty Village?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "in Liberty Village"
+    ],
+    "answer": "No listing matches: in Liberty Village.",
+    "answerable": false,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "f02",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which of these homes has a swimming pool?",
+    "answerable_label": false,
+    "context": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "filters": [],
+    "answer": "The closest listings to your question: Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month; Spacious 3BR Family Home Leaside, $4,100 a month; Executive 1BR Yorkville, $2,700 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false
+    }
+   },
+   {
+    "id": "f03",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "What do you have for rent in Vancouver?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "for rent",
+     "in Vancouver"
+    ],
+    "answer": "No listing matches: for rent, in Vancouver.",
+    "answerable": false,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "f04",
+    "set": "dev",
+    "category": "no_such_listing",
+    "question": "Which rental is in High Park?",
+    "answerable_label": false,
+    "context": [],
+    "filters": [
+     "for rent",
+     "in High Park"
+    ],
+    "answer": "No listing matches: for rent, in High Park.",
+    "answerable": false,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": true,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true
+    }
+   },
+   {
+    "id": "g01",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "Why is the Annex Victorian Semi-Detached only $500,000?",
+    "answerable_label": true,
+    "context": [
+     "Annex Victorian Semi-Detached",
+     "Bright 1BR in the Annex"
+    ],
+    "filters": [
+     "in Annex"
+    ],
+    "answer": "Listings that match in Annex: Annex Victorian Semi-Detached, $1,650,000; Bright 1BR in the Annex, $1,850 a month.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": false,
+     "citation_recall": 1.0,
+     "citation_precision": 0.5
+    }
+   },
+   {
+    "id": "g02",
+    "set": "dev",
+    "category": "false_premise",
+    "question": "What is the monthly rent for the Scarborough Bungalow?",
+    "answerable_label": true,
+    "context": [
+     "Scarborough Bungalow",
+     "Affordable 2BR Scarborough"
+    ],
+    "filters": [
+     "for rent",
+     "in Scarborough"
+    ],
+    "answer": "The one listing that matches for rent, in Scarborough: Affordable 2BR Scarborough, for rent at $1,900 a month, 880 sq ft, 1 bathroom. Bright and spacious two-bedroom apartment with updated kitchen and in-building laundry. You named Scarborough Bungalow, for sale at $740,000, 1,100 sq ft, 1 bathroom. Well-maintained 3-bedroom bungalow on large lot. Perfect for first-time buyers or investors.",
+    "answerable": true,
+    "scores": {
+     "context_has_evidence": true,
+     "abstained": false,
+     "unsupported_numbers": [],
+     "cited_outside_context": [],
+     "grounded": true,
+     "correct": true,
+     "citation_recall": 1.0,
+     "citation_precision": 0.5
+    }
+   }
+  ]
+ }
+}

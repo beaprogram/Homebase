@@ -29,13 +29,16 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 104 passing in CI: 37 backend tests, 16 Vitest frontend tests, 20 pytest AI service tests, 6 pytest ingestion tests and 25 Playwright browser tests | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 125 in total: 37 backend tests, 23 Vitest frontend tests, 34 pytest AI service tests, 6 pytest ingestion tests and 25 Playwright browser tests | [CI workflow](.github/workflows/ci.yml) |
 | Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile, run in CI against the backend's demo profile | [playwright/tests](playwright/tests) |
 | Retrieval quality | On 30 hand-labelled queries over the 20 seeded listings: Recall@3 0.87, MRR 0.84, nDCG@5 0.85 with all-MiniLM-L6-v2. Queries with numeric limits ("under $1,700") do worst: Recall@3 0.56, because the search is semantic only | [ai-service/eval](ai-service/eval/retrieval_eval.py) |
+| Answer quality | A 40-question [evaluation](ai-service/eval/README.md) of correctness, citations, unsupported numbers and declining to answer. Two baselines without a model score 0.20 and 0.53. The language model has not been scored yet | [ai-service/eval](ai-service/eval/README.md) |
 
-Latency and the quality of generated answers have not been measured.
+The quality of answers from the language model has not been measured.
+
+The free demo was measured on December 26, 2026 from Halifax. After it had been asleep, the first search took **162 seconds** in one run and more than 190 seconds in another. The next 13 searches took 117 to 398 ms, 272 ms in the middle. The first number is what a visitor waits for, so the page now shows the time waited and keeps asking for up to five minutes.
 
 ## Architecture
 
@@ -81,12 +84,12 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 
 ```bash
 cd backend && mvn test                                                   # 37 tests, needs Docker
-cd frontend && npm ci && npm test && npm run build                       # 16 tests
-cd ai-service && pip install -r requirements.txt && python -m pytest     # 20 tests
+cd frontend && npm ci && npm test && npm run build                       # 23 tests
+cd ai-service && pip install -r requirements.txt && python -m pytest     # 34 tests
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current verified count: **104 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the retrieval evaluation (`python -m eval.retrieval_eval` in `ai-service/`) and prints its results in the log.
+Current count: **125 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the retrieval evaluation (`python -m eval.retrieval_eval` in `ai-service/`) and prints its results in the log.
 
 ## Tech stack
 

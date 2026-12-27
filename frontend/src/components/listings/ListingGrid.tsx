@@ -5,6 +5,8 @@ import Button from '../ui/Button'
 import Spinner from '../ui/Spinner'
 
 const SLOW_AFTER_MS = 5_000
+const LONG_WAIT_MS = 60_000
+const PROJECT_URL = 'https://github.com/beaprogram/Homebase#readme'
 
 interface ListingGridProps {
   listings: Listing[]
@@ -14,21 +16,33 @@ interface ListingGridProps {
   totalElements?: number
 }
 
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+
 function Loading() {
-  const [slow, setSlow] = useState(false)
+  const [seconds, setSeconds] = useState(0)
   useEffect(() => {
-    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS)
-    return () => clearTimeout(timer)
+    const timer = setInterval(() => setSeconds((s) => s + 1), 1_000)
+    return () => clearInterval(timer)
   }, [])
 
   return (
-    <div role="status" className="flex flex-col items-center gap-4 py-20 text-center">
+    <div className="flex flex-col items-center gap-4 py-20 text-center">
       <Spinner size="lg" />
-      <span className="sr-only">Loading listings</span>
-      {slow && (
-        <p className="max-w-sm text-sm text-slate-500">
-          The demo server sleeps when nobody is using it. Starting it can take up to four minutes.
-        </p>
+      <div role="status" className="max-w-sm text-sm text-slate-500">
+        <span className="sr-only">Loading listings</span>
+        {seconds * 1_000 >= SLOW_AFTER_MS && (
+          <p>The demo server sleeps when nobody is using it. It is starting now, which can take up to four minutes.</p>
+        )}
+        {seconds * 1_000 >= LONG_WAIT_MS && (
+          <p className="mt-2">
+            Still starting. Your search will appear here on its own. Meanwhile, you can{' '}
+            <a className="text-primary-600 underline" href={PROJECT_URL}>read about the project</a>.
+          </p>
+        )}
+      </div>
+      {/* Outside the status region, so a screen reader does not read out every second. */}
+      {seconds * 1_000 >= SLOW_AFTER_MS && (
+        <p aria-hidden="true" className="text-xs tabular-nums text-slate-400">Waiting {clock(seconds)}</p>
       )}
     </div>
   )
@@ -42,7 +56,11 @@ export default function ListingGrid({ listings, isLoading, isError, onRetry, tot
     return (
       <div role="alert" className="text-center py-20 text-slate-500">
         <p className="font-medium">Listings could not be loaded</p>
-        <p className="text-sm mt-1">The server did not answer. Your filters are unchanged.</p>
+        <p className="text-sm mt-1">The demo server did not answer in time. Your filters are unchanged.</p>
+        <p className="text-sm mt-1">
+          It is often ready a moment later, so try again, or{' '}
+          <a className="text-primary-600 underline" href={PROJECT_URL}>see the project page</a>.
+        </p>
         {onRetry && (
           <Button variant="secondary" className="mt-4" onClick={onRetry}>Try again</Button>
         )}

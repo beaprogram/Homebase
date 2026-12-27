@@ -52,8 +52,12 @@ export interface AskResponse {
   answer: string
   listings: Listing[]
   query_time_ms: number
-  /** "cached" answers come from the public demo; "unavailable" means the demo cannot answer. */
-  answer_source?: 'live' | 'cached' | 'unavailable'
+  /** Ids of the listings that the answer rests on. */
+  citations?: number[]
+  /** What was read from the question and applied as a filter, such as "under $1,700". */
+  filters?: string[]
+  /** "rules" is written without a model; "cached" comes from the demo; "unavailable" has no answer. */
+  answer_source?: 'live' | 'cached' | 'rules' | 'unavailable'
   note?: string | null
 }
 

@@ -1,0 +1,32 @@
+{"id": "h01", "category": "structured", "query": "two bedroom apartments for rent under $2,000", "relevant": ["Affordable 2BR Scarborough", "Etobicoke 2BR near Humber", "East York 2BR Basement Suite"], "where": {"type": "RENTAL", "bedrooms": 2, "price_lt": 2000}}
+{"id": "h02", "category": "structured", "query": "my budget is 1800 a month, what can I get", "relevant": ["Cozy Studio in Leslieville", "Sun-filled Studio Midtown", "East York 2BR Basement Suite", "Roncesvalles 1BR Garden Suite"], "where": {"type": "RENTAL", "price_max": 1800}}
+{"id": "h03", "category": "structured", "query": "homes to buy for less than 900k", "relevant": ["Pre-construction 2BR Downtown", "Scarborough Bungalow", "North York Condo Yonge Sheppard"], "where": {"type": "SALE", "price_lt": 900000}}
+{"id": "h04", "category": "structured", "query": "3+ bedroom house to rent", "relevant": ["Spacious 3BR Family Home Leaside", "Beach Bungalow The Beaches", "Detached 4BR Forest Hill"], "where": {"type": "RENTAL", "bedrooms_min": 3}}
+{"id": "h05", "category": "structured", "query": "one-bedroom in Roncesvalles", "relevant": ["Roncesvalles 1BR Garden Suite"], "where": {"bedrooms": 1, "neighbourhoods": ["Roncesvalles"]}}
+{"id": "h06", "category": "structured", "query": "anything in East York or Etobicoke", "relevant": ["East York 2BR Basement Suite", "Etobicoke 2BR near Humber"], "where": {"neighbourhoods": ["East York", "Etobicoke"]}}
+{"id": "h07", "category": "structured", "query": "rentals between 2,000 and 3,000 dollars", "relevant": ["Executive 1BR Yorkville", "Trendy 1BR Loft Trinity Bellwoods", "Classic 2BR North York"], "where": {"type": "RENTAL", "price_min": 2000, "price_max": 3000}}
+{"id": "h08", "category": "structured", "query": "at least 1,000 square feet to rent", "relevant": ["Spacious 3BR Family Home Leaside", "Beach Bungalow The Beaches", "Heritage Townhouse Distillery District", "Detached 4BR Forest Hill"], "where": {"type": "RENTAL", "sqft_min": 1000}}
+{"id": "h09", "category": "structured", "query": "two bathrooms or more, for sale", "relevant": ["Pre-construction 2BR Downtown", "Detached Home Leaside", "Annex Victorian Semi-Detached"], "where": {"type": "SALE", "bathrooms_min": 2}}
+{"id": "h10", "category": "superlative", "query": "the least expensive place to buy", "relevant": ["North York Condo Yonge Sheppard"], "where": {"type": "SALE"}}
+{"id": "h11", "category": "mixed", "query": "a studio with everything included", "relevant": ["Sun-filled Studio Midtown"], "where": {"bedrooms": 0}}
+{"id": "h12", "category": "mixed", "query": "2BR rental with parking", "relevant": ["Classic 2BR North York", "Etobicoke 2BR near Humber"], "where": {"type": "RENTAL", "bedrooms": 2}}
+{"id": "h13", "category": "text", "query": "pet friendly place with a yard", "relevant": ["Beach Bungalow The Beaches"], "where": {}}
+{"id": "h14", "category": "mixed", "query": "condo near the subway to buy", "relevant": ["North York Condo Yonge Sheppard"], "where": {"type": "SALE"}}
+{"id": "h15", "category": "mixed", "query": "rental under $2,500 with laundry in the unit or the building", "relevant": ["Affordable 2BR Scarborough", "Etobicoke 2BR near Humber", "East York 2BR Basement Suite"], "where": {"type": "RENTAL", "price_lt": 2500}}
+{"id": "h16", "category": "structured", "query": "somewhere not downtown with two bathrooms to rent", "relevant": ["Spacious 3BR Family Home Leaside", "Heritage Townhouse Distillery District"], "where": {"type": "RENTAL", "bathrooms": 2, "neighbourhoods_not": ["Downtown"]}}
+{"id": "h17", "category": "mixed", "query": "house for a growing family near good schools, max $4,500", "relevant": ["Spacious 3BR Family Home Leaside"], "where": {"price_max": 4500}}
+{"id": "h18", "category": "text", "query": "good buy for investors", "relevant": ["Scarborough Bungalow"], "where": {"type": "SALE"}}
+{"id": "h19", "category": "text", "query": "home for someone who loves cooking, with a chef or gourmet kitchen", "relevant": ["Heritage Townhouse Distillery District", "Annex Victorian Semi-Detached", "Detached 4BR Forest Hill"], "where": {}}
+{"id": "h20", "category": "mixed", "query": "walk to transit, rent under 1700", "relevant": ["Sun-filled Studio Midtown"], "where": {"type": "RENTAL", "price_lt": 1700}}
+{"id": "h21", "category": "text", "query": "someone to park my car for me", "relevant": ["Executive 1BR Yorkville"], "where": {}}
+{"id": "h22", "category": "mixed", "query": "place with a patio under 2200 per month", "relevant": ["Cozy Studio in Leslieville", "Trendy 1BR Loft Trinity Bellwoods", "Roncesvalles 1BR Garden Suite"], "where": {"type": "RENTAL", "price_lt": 2200}}
+{"id": "h23", "category": "structured", "query": "Leaside rental", "relevant": ["Spacious 3BR Family Home Leaside"], "where": {"type": "RENTAL", "neighbourhoods": ["Leaside"]}}
+{"id": "h24", "category": "structured", "query": "North York for sale", "relevant": ["North York Condo Yonge Sheppard"], "where": {"type": "SALE", "neighbourhoods": ["North York"]}}
+{"id": "h25", "category": "structured", "query": "four bedroom home under $3 million", "relevant": ["Detached Home Leaside"], "where": {"type": "SALE", "bedrooms": 4, "price_lt": 3000000}}
+{"id": "h26", "category": "no_match", "query": "five bedroom house for rent", "relevant": [], "where": {"type": "RENTAL", "bedrooms": 5}}
+{"id": "h27", "category": "no_match", "query": "rentals under $1,000", "relevant": [], "where": {"type": "RENTAL", "price_lt": 1000}}
+{"id": "h28", "category": "no_match", "query": "something to buy in Forest Hill", "relevant": [], "where": {"type": "SALE", "neighbourhoods": ["Forest Hill"]}}
+{"id": "h29", "category": "no_match", "query": "studio for sale", "relevant": [], "where": {"type": "SALE", "bedrooms": 0}}
+{"id": "h30", "category": "no_match", "query": "3 bedroom condo in Yorkville", "relevant": [], "where": {"bedrooms": 3, "neighbourhoods": ["Yorkville"]}}
+{"id": "h31", "category": "no_match", "query": "apartment in Mississauga", "relevant": [], "where": {"neighbourhoods": ["Mississauga"]}}
+{"id": "h32", "category": "no_match_text", "query": "place with a swimming pool", "relevant": [], "where": {}}

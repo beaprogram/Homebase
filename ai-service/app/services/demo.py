@@ -24,6 +24,7 @@ class DemoExample(BaseModel):
     embedding: list[float] = Field(min_length=1)
     listing_ids: list[int]
     listing_titles: list[str] = []
+    citations: list[int] = []
     answer: str = Field(min_length=1)
 
 

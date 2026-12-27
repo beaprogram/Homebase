@@ -1,0 +1,1257 @@
+{
+ "similarity": "bm25",
+ "listings": 20,
+ "queries": 32,
+ "overall": {
+  "before": {
+   "recall@3": 0.65,
+   "recall@5": 0.747,
+   "mrr@5": 0.647,
+   "precision@5": 0.256,
+   "violations@5": 0.673,
+   "empty_when_nothing_matches": 0.0
+  },
+  "after": {
+   "recall@3": 0.94,
+   "recall@5": 1.0,
+   "mrr@5": 0.948,
+   "precision@5": 0.696,
+   "violations@5": 0.0,
+   "empty_when_nothing_matches": 0.857
+  }
+ },
+ "by_category": {
+  "mixed": {
+   "queries": 7,
+   "before": {
+    "recall@3": 0.952,
+    "recall@5": 1.0,
+    "mrr@5": 0.929,
+    "precision@5": 0.343,
+    "violations@5": 0.4
+   },
+   "after": {
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.929,
+    "precision@5": 0.429,
+    "violations@5": 0.0
+   }
+  },
+  "no_match": {
+   "queries": 6,
+   "before": {
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "empty_when_nothing_matches": 1.0
+   }
+  },
+  "no_match_text": {
+   "queries": 1,
+   "before": {
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "empty_when_nothing_matches": 0.0
+   }
+  },
+  "structured": {
+   "queries": 13,
+   "before": {
+    "recall@3": 0.506,
+    "recall@5": 0.59,
+    "mrr@5": 0.499,
+    "precision@5": 0.215,
+    "violations@5": 0.785
+   },
+   "after": {
+    "recall@3": 0.962,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   }
+  },
+  "superlative": {
+   "queries": 1,
+   "before": {
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "precision@5": 0.0,
+    "violations@5": 1.0
+   },
+   "after": {
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   }
+  },
+  "text": {
+   "queries": 4,
+   "before": {
+    "recall@3": 0.75,
+    "recall@5": 1.0,
+    "mrr@5": 0.8,
+    "precision@5": 0.3,
+    "violations@5": 0.8
+   },
+   "after": {
+    "recall@3": 0.75,
+    "recall@5": 1.0,
+    "mrr@5": 0.8,
+    "precision@5": 0.3,
+    "violations@5": 0.0
+   }
+  }
+ },
+ "median_ms": {
+  "similarity": 0.068,
+  "before": 0.008,
+  "after": 0.129
+ },
+ "per_query": [
+  {
+   "id": "h01",
+   "category": "structured",
+   "query": "two bedroom apartments for rent under $2,000",
+   "relevant": [
+    "Affordable 2BR Scarborough",
+    "Etobicoke 2BR near Humber",
+    "East York 2BR Basement Suite"
+   ],
+   "before": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber",
+     "Classic 2BR North York",
+     "Heritage Townhouse Distillery District",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "mrr@5": 1.0,
+    "precision@5": 0.4,
+    "violations@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "under $2,000",
+    "2 bedrooms"
+   ]
+  },
+  {
+   "id": "h02",
+   "category": "structured",
+   "query": "my budget is 1800 a month, what can I get",
+   "relevant": [
+    "Cozy Studio in Leslieville",
+    "Sun-filled Studio Midtown",
+    "East York 2BR Basement Suite",
+    "Roncesvalles 1BR Garden Suite"
+   ],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.25,
+    "recall@5": 0.25,
+    "mrr@5": 0.3333333333333333,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "East York 2BR Basement Suite",
+     "Roncesvalles 1BR Garden Suite"
+    ],
+    "recall@3": 0.75,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "at most $1,800"
+   ]
+  },
+  {
+   "id": "h03",
+   "category": "structured",
+   "query": "homes to buy for less than 900k",
+   "relevant": [
+    "Pre-construction 2BR Downtown",
+    "Scarborough Bungalow",
+    "North York Condo Yonge Sheppard"
+   ],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "precision@5": 0.0,
+    "violations@5": 1.0
+   },
+   "after": {
+    "top5": [
+     "Pre-construction 2BR Downtown",
+     "Scarborough Bungalow",
+     "North York Condo Yonge Sheppard"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale",
+    "under $900,000"
+   ]
+  },
+  {
+   "id": "h04",
+   "category": "structured",
+   "query": "3+ bedroom house to rent",
+   "relevant": [
+    "Spacious 3BR Family Home Leaside",
+    "Beach Bungalow The Beaches",
+    "Detached 4BR Forest Hill"
+   ],
+   "before": {
+    "top5": [
+     "Scarborough Bungalow",
+     "Beach Bungalow The Beaches",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville",
+     "Affordable 2BR Scarborough"
+    ],
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "mrr@5": 0.5,
+    "precision@5": 0.4,
+    "violations@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "Beach Bungalow The Beaches",
+     "Spacious 3BR Family Home Leaside",
+     "Detached 4BR Forest Hill"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "at least 3 bedrooms"
+   ]
+  },
+  {
+   "id": "h05",
+   "category": "structured",
+   "query": "one-bedroom in Roncesvalles",
+   "relevant": [
+    "Roncesvalles 1BR Garden Suite"
+   ],
+   "before": {
+    "top5": [
+     "Roncesvalles 1BR Garden Suite",
+     "Executive 1BR Yorkville",
+     "Bright 1BR in the Annex",
+     "Beach Bungalow The Beaches",
+     "Affordable 2BR Scarborough"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Roncesvalles 1BR Garden Suite"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "in Roncesvalles",
+    "1 bedroom"
+   ]
+  },
+  {
+   "id": "h06",
+   "category": "structured",
+   "query": "anything in East York or Etobicoke",
+   "relevant": [
+    "East York 2BR Basement Suite",
+    "Etobicoke 2BR near Humber"
+   ],
+   "before": {
+    "top5": [
+     "East York 2BR Basement Suite",
+     "Etobicoke 2BR near Humber",
+     "North York Condo Yonge Sheppard",
+     "Classic 2BR North York",
+     "Bright 1BR in the Annex"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.4,
+    "violations@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "East York 2BR Basement Suite",
+     "Etobicoke 2BR near Humber"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "in East York or Etobicoke"
+   ]
+  },
+  {
+   "id": "h07",
+   "category": "structured",
+   "query": "rentals between 2,000 and 3,000 dollars",
+   "relevant": [
+    "Executive 1BR Yorkville",
+    "Trendy 1BR Loft Trinity Bellwoods",
+    "Classic 2BR North York"
+   ],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.3333333333333333,
+    "mrr@5": 0.2,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Executive 1BR Yorkville",
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Classic 2BR North York"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "at least $2,000",
+    "at most $3,000"
+   ]
+  },
+  {
+   "id": "h08",
+   "category": "structured",
+   "query": "at least 1,000 square feet to rent",
+   "relevant": [
+    "Spacious 3BR Family Home Leaside",
+    "Beach Bungalow The Beaches",
+    "Heritage Townhouse Distillery District",
+    "Detached 4BR Forest Hill"
+   ],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.25,
+    "mrr@5": 0.25,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Beach Bungalow The Beaches",
+     "Heritage Townhouse Distillery District",
+     "Detached 4BR Forest Hill"
+    ],
+    "recall@3": 0.75,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "at least 1,000 sq ft"
+   ]
+  },
+  {
+   "id": "h09",
+   "category": "structured",
+   "query": "two bathrooms or more, for sale",
+   "relevant": [
+    "Pre-construction 2BR Downtown",
+    "Detached Home Leaside",
+    "Annex Victorian Semi-Detached"
+   ],
+   "before": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber",
+     "Heritage Townhouse Distillery District",
+     "Classic 2BR North York",
+     "Bright 1BR in the Annex"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "precision@5": 0.0,
+    "violations@5": 1.0
+   },
+   "after": {
+    "top5": [
+     "Pre-construction 2BR Downtown",
+     "Detached Home Leaside",
+     "Annex Victorian Semi-Detached"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale",
+    "at least 2 bathrooms"
+   ]
+  },
+  {
+   "id": "h10",
+   "category": "superlative",
+   "query": "the least expensive place to buy",
+   "relevant": [
+    "North York Condo Yonge Sheppard"
+   ],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "mrr@5": 0.0,
+    "precision@5": 0.0,
+    "violations@5": 1.0
+   },
+   "after": {
+    "top5": [
+     "North York Condo Yonge Sheppard",
+     "Scarborough Bungalow",
+     "Pre-construction 2BR Downtown",
+     "Annex Victorian Semi-Detached",
+     "Detached Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale"
+   ]
+  },
+  {
+   "id": "h11",
+   "category": "mixed",
+   "query": "a studio with everything included",
+   "relevant": [
+    "Sun-filled Studio Midtown"
+   ],
+   "before": {
+    "top5": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville",
+     "Classic 2BR North York",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "Sun-filled Studio Midtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.5,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "studio"
+   ]
+  },
+  {
+   "id": "h12",
+   "category": "mixed",
+   "query": "2BR rental with parking",
+   "relevant": [
+    "Classic 2BR North York",
+    "Etobicoke 2BR near Humber"
+   ],
+   "before": {
+    "top5": [
+     "Etobicoke 2BR near Humber",
+     "Classic 2BR North York",
+     "Executive 1BR Yorkville",
+     "Beach Bungalow The Beaches",
+     "Affordable 2BR Scarborough"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.4,
+    "violations@5": 0.4
+   },
+   "after": {
+    "top5": [
+     "Etobicoke 2BR near Humber",
+     "Classic 2BR North York",
+     "Affordable 2BR Scarborough",
+     "Modern 2BR Condo Downtown",
+     "East York 2BR Basement Suite"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.4,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "2 bedrooms"
+   ]
+  },
+  {
+   "id": "h13",
+   "category": "text",
+   "query": "pet friendly place with a yard",
+   "relevant": [
+    "Beach Bungalow The Beaches"
+   ],
+   "before": {
+    "top5": [
+     "Beach Bungalow The Beaches",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2
+   },
+   "after": {
+    "top5": [
+     "Beach Bungalow The Beaches",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2
+   },
+   "filters": []
+  },
+  {
+   "id": "h14",
+   "category": "mixed",
+   "query": "condo near the subway to buy",
+   "relevant": [
+    "North York Condo Yonge Sheppard"
+   ],
+   "before": {
+    "top5": [
+     "North York Condo Yonge Sheppard",
+     "Etobicoke 2BR near Humber",
+     "Modern 2BR Condo Downtown",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "North York Condo Yonge Sheppard",
+     "Pre-construction 2BR Downtown",
+     "Detached Home Leaside",
+     "Annex Victorian Semi-Detached",
+     "Scarborough Bungalow"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale"
+   ]
+  },
+  {
+   "id": "h15",
+   "category": "mixed",
+   "query": "rental under $2,500 with laundry in the unit or the building",
+   "relevant": [
+    "Affordable 2BR Scarborough",
+    "Etobicoke 2BR near Humber",
+    "East York 2BR Basement Suite"
+   ],
+   "before": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Modern 2BR Condo Downtown",
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex"
+    ],
+    "recall@3": 0.6666666666666666,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6,
+    "violations@5": 0.2
+   },
+   "after": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex",
+     "Cozy Studio in Leslieville"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "under $2,500"
+   ]
+  },
+  {
+   "id": "h16",
+   "category": "structured",
+   "query": "somewhere not downtown with two bathrooms to rent",
+   "relevant": [
+    "Spacious 3BR Family Home Leaside",
+    "Heritage Townhouse Distillery District"
+   ],
+   "before": {
+    "top5": [
+     "Modern 2BR Condo Downtown",
+     "Pre-construction 2BR Downtown",
+     "Affordable 2BR Scarborough",
+     "Etobicoke 2BR near Humber",
+     "Heritage Townhouse Distillery District"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 0.5,
+    "mrr@5": 0.2,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Heritage Townhouse Distillery District",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "not in Downtown",
+    "2 bathrooms"
+   ]
+  },
+  {
+   "id": "h17",
+   "category": "mixed",
+   "query": "house for a growing family near good schools, max $4,500",
+   "relevant": [
+    "Spacious 3BR Family Home Leaside"
+   ],
+   "before": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   },
+   "after": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Etobicoke 2BR near Humber",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "at most $4,500"
+   ]
+  },
+  {
+   "id": "h18",
+   "category": "text",
+   "query": "good buy for investors",
+   "relevant": [
+    "Scarborough Bungalow"
+   ],
+   "before": {
+    "top5": [
+     "Scarborough Bungalow",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Scarborough Bungalow",
+     "Pre-construction 2BR Downtown",
+     "Detached Home Leaside",
+     "Annex Victorian Semi-Detached",
+     "North York Condo Yonge Sheppard"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale"
+   ]
+  },
+  {
+   "id": "h19",
+   "category": "text",
+   "query": "home for someone who loves cooking, with a chef or gourmet kitchen",
+   "relevant": [
+    "Heritage Townhouse Distillery District",
+    "Annex Victorian Semi-Detached",
+    "Detached 4BR Forest Hill"
+   ],
+   "before": {
+    "top5": [
+     "Detached 4BR Forest Hill",
+     "Annex Victorian Semi-Detached",
+     "Heritage Townhouse Distillery District",
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "Detached 4BR Forest Hill",
+     "Annex Victorian Semi-Detached",
+     "Heritage Townhouse Distillery District",
+     "Detached Home Leaside",
+     "Pre-construction 2BR Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6
+   },
+   "filters": []
+  },
+  {
+   "id": "h20",
+   "category": "mixed",
+   "query": "walk to transit, rent under 1700",
+   "relevant": [
+    "Sun-filled Studio Midtown"
+   ],
+   "before": {
+    "top5": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "North York Condo Yonge Sheppard",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "precision@5": 0.2,
+    "violations@5": 0.6
+   },
+   "after": {
+    "top5": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "precision@5": 0.5,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "under $1,700"
+   ]
+  },
+  {
+   "id": "h21",
+   "category": "text",
+   "query": "someone to park my car for me",
+   "relevant": [
+    "Executive 1BR Yorkville"
+   ],
+   "before": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.2,
+    "precision@5": 0.2
+   },
+   "after": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Executive 1BR Yorkville"
+    ],
+    "recall@3": 0.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.2,
+    "precision@5": 0.2
+   },
+   "filters": []
+  },
+  {
+   "id": "h22",
+   "category": "mixed",
+   "query": "place with a patio under 2200 per month",
+   "relevant": [
+    "Cozy Studio in Leslieville",
+    "Trendy 1BR Loft Trinity Bellwoods",
+    "Roncesvalles 1BR Garden Suite"
+   ],
+   "before": {
+    "top5": [
+     "Roncesvalles 1BR Garden Suite",
+     "Cozy Studio in Leslieville",
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6,
+    "violations@5": 0.2
+   },
+   "after": {
+    "top5": [
+     "Roncesvalles 1BR Garden Suite",
+     "Cozy Studio in Leslieville",
+     "Trendy 1BR Loft Trinity Bellwoods",
+     "Bright 1BR in the Annex",
+     "Affordable 2BR Scarborough"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.6,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "under $2,200"
+   ]
+  },
+  {
+   "id": "h23",
+   "category": "structured",
+   "query": "Leaside rental",
+   "relevant": [
+    "Spacious 3BR Family Home Leaside"
+   ],
+   "before": {
+    "top5": [
+     "Detached Home Leaside",
+     "Spacious 3BR Family Home Leaside",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for rent",
+    "in Leaside"
+   ]
+  },
+  {
+   "id": "h24",
+   "category": "structured",
+   "query": "North York for sale",
+   "relevant": [
+    "North York Condo Yonge Sheppard"
+   ],
+   "before": {
+    "top5": [
+     "North York Condo Yonge Sheppard",
+     "Classic 2BR North York",
+     "East York 2BR Basement Suite",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "North York Condo Yonge Sheppard"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale",
+    "in North York"
+   ]
+  },
+  {
+   "id": "h25",
+   "category": "structured",
+   "query": "four bedroom home under $3 million",
+   "relevant": [
+    "Detached Home Leaside"
+   ],
+   "before": {
+    "top5": [
+     "Spacious 3BR Family Home Leaside",
+     "Detached Home Leaside",
+     "Scarborough Bungalow",
+     "Beach Bungalow The Beaches",
+     "Pre-construction 2BR Downtown"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 0.5,
+    "precision@5": 0.2,
+    "violations@5": 0.8
+   },
+   "after": {
+    "top5": [
+     "Detached Home Leaside"
+    ],
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr@5": 1.0,
+    "precision@5": 1.0,
+    "violations@5": 0.0
+   },
+   "filters": [
+    "for sale",
+    "under $3,000,000",
+    "4 bedrooms"
+   ]
+  },
+  {
+   "id": "h26",
+   "category": "no_match",
+   "query": "five bedroom house for rent",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Executive 1BR Yorkville",
+     "Affordable 2BR Scarborough",
+     "Detached Home Leaside",
+     "Scarborough Bungalow",
+     "Etobicoke 2BR near Humber"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "for rent",
+    "5 bedrooms"
+   ]
+  },
+  {
+   "id": "h27",
+   "category": "no_match",
+   "query": "rentals under $1,000",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "for rent",
+    "under $1,000"
+   ]
+  },
+  {
+   "id": "h28",
+   "category": "no_match",
+   "query": "something to buy in Forest Hill",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Detached 4BR Forest Hill",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "for sale",
+    "in Forest Hill"
+   ]
+  },
+  {
+   "id": "h29",
+   "category": "no_match",
+   "query": "studio for sale",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Cozy Studio in Leslieville",
+     "Sun-filled Studio Midtown",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "for sale",
+    "studio"
+   ]
+  },
+  {
+   "id": "h30",
+   "category": "no_match",
+   "query": "3 bedroom condo in Yorkville",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Executive 1BR Yorkville",
+     "North York Condo Yonge Sheppard",
+     "Modern 2BR Condo Downtown",
+     "Scarborough Bungalow",
+     "Beach Bungalow The Beaches"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "in Yorkville",
+    "3 bedrooms"
+   ]
+  },
+  {
+   "id": "h31",
+   "category": "no_match",
+   "query": "apartment in Mississauga",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Affordable 2BR Scarborough",
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [],
+    "empty_when_nothing_matches": 1.0
+   },
+   "filters": [
+    "in Mississauga"
+   ]
+  },
+  {
+   "id": "h32",
+   "category": "no_match_text",
+   "query": "place with a swimming pool",
+   "relevant": [],
+   "before": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "after": {
+    "top5": [
+     "Bright 1BR in the Annex",
+     "Modern 2BR Condo Downtown",
+     "Cozy Studio in Leslieville",
+     "Spacious 3BR Family Home Leaside",
+     "Executive 1BR Yorkville"
+    ],
+    "empty_when_nothing_matches": 0.0
+   },
+   "filters": []
+  }
+ ],
+ "questions_sha256": "273f907b9cf0ec25"
+}

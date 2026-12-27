@@ -3,6 +3,9 @@ from unittest.mock import patch, MagicMock
 from httpx import AsyncClient, ASGITransport
 from app.main import app
 from app.models.schemas import ListingResult
+from app.services.constraints import Constraints
+from app.services.llm import Answer
+from app.services.retrieval import Retrieved
 
 
 MOCK_LISTINGS = [
@@ -22,8 +25,8 @@ async def test_health():
 @pytest.mark.asyncio
 async def test_ask_returns_answer():
     with patch("app.routers.ask.embed_text", return_value=[0.1] * 384), \
-         patch("app.routers.ask.retrieve_listings", return_value=MOCK_LISTINGS), \
-         patch("app.routers.ask.ask_claude", return_value="Here are some great rentals in Toronto."):
+         patch("app.routers.ask.retrieve", return_value=Retrieved(MOCK_LISTINGS, Constraints())), \
+         patch("app.routers.ask.answer_question", return_value=Answer("Here are some great rentals in Toronto.", [2], True)):
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
             response = await client.post("/ask", json={"query": "2-bedroom rentals under $3000", "top_k": 5})
 
@@ -33,6 +36,7 @@ async def test_ask_returns_answer():
     assert "listings" in data
     assert len(data["listings"]) == 2
     assert "query_time_ms" in data
+    assert data["citations"] == [2]
 
 
 @pytest.mark.asyncio
@@ -45,8 +49,8 @@ async def test_ask_invalid_query_too_short():
 @pytest.mark.asyncio
 async def test_ask_top_k_respected():
     with patch("app.routers.ask.embed_text", return_value=[0.0] * 384), \
-         patch("app.routers.ask.retrieve_listings", return_value=MOCK_LISTINGS[:1]) as mock_retrieve, \
-         patch("app.routers.ask.ask_claude", return_value="One match found."):
+         patch("app.routers.ask.retrieve", return_value=Retrieved(MOCK_LISTINGS[:1], Constraints())) as mock_retrieve, \
+         patch("app.routers.ask.answer_question", return_value=Answer("One match found.", [1], True)):
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
             await client.post("/ask", json={"query": "studio apartments", "top_k": 3})
-        mock_retrieve.assert_called_once_with([0.0] * 384, 3)
+        mock_retrieve.assert_called_once_with("studio apartments", [0.0] * 384, 3)
