@@ -21,7 +21,9 @@ def scored(question_id: str, answer: str, titles: list[str], **extra) -> dict:
 
 
 def test_labels_name_real_listings():
-    assert [len(corpus.load_jsonl(path)) for path in ev.SETS.values()] == [40, 24]
+    assert [len(corpus.load_jsonl(path)) for path in ev.SETS.values()] == [40, 24, 25]
+    assert len(QUESTIONS) == 89
+    assert len({q["question"].lower() for q in QUESTIONS.values()}) == 89
     for q in QUESTIONS.values():
         assert set(q["cite"]) | set(q["about"]) <= set(BY_TITLE), q["id"]
         assert bool(q["cite"]) == q["answerable"], q["id"]
@@ -101,6 +103,7 @@ def fake_provider(monkeypatch, tmp_path):
         return SimpleNamespace(content=[SimpleNamespace(type="text", text="Fixture reply.")], stop_reason="end_turn",
                                usage=SimpleNamespace(input_tokens=20_000, output_tokens=0))  # $0.06 at $3 a million
 
+    monkeypatch.setattr(ev.freeze, "changed", lambda: [])
     monkeypatch.setattr(ev.llm.settings, "anthropic_api_key", "not-a-real-key")
     monkeypatch.setattr(ev.llm.anthropic, "Anthropic", lambda **_: SimpleNamespace(messages=SimpleNamespace(create=create)))
     monkeypatch.setattr(ev, "RESULTS", tmp_path)
@@ -139,6 +142,48 @@ def test_a_provider_error_keeps_the_answers_that_were_paid_for(fake_provider, mo
     assert ev.main([*ARGS, "--confirm-paid"]) == 3
     report = json.loads(next(tmp_path.glob("*.json")).read_text())
     assert len(report["answers"]["legacy"]) == 2 and "APIConnectionError" in report["stopped_early"]
+
+
+def test_a_failed_request_counts_at_its_highest_price():
+    def timeout(**_):
+        raise ev.llm.anthropic.APITimeoutError(request=None)
+
+    meter = ev.MeteredMessages(SimpleNamespace(messages=SimpleNamespace(create=timeout)), "claude-sonnet-4-6", 0.05)
+    request = {"model": "claude-sonnet-4-6", "max_tokens": ev.llm.MAX_TOKENS, "system": "s", "messages": []}
+    with pytest.raises(ev.llm.anthropic.APITimeoutError):
+        meter.create(**request)
+    assert meter.spent >= ev.cost("claude-sonnet-4-6", 0, ev.llm.MAX_TOKENS)
+    with pytest.raises(ev.BudgetReached):
+        meter.create(**request)
+
+
+def test_the_paid_client_never_retries_on_its_own(fake_provider, monkeypatch):
+    options = {}
+    original = ev.llm.anthropic.Anthropic
+    monkeypatch.setattr(ev.llm.anthropic, "Anthropic", lambda **kw: options.update(kw) or original(**kw))
+    ev.main([*ARGS, "--confirm-paid", "--max-usd", "0.2"])
+    assert options["max_retries"] == 0
+
+
+def test_a_paid_run_refuses_questions_or_scoring_changed_since_the_freeze(fake_provider, monkeypatch, capsys):
+    monkeypatch.setattr(ev.freeze, "changed", lambda: ["eval/answers.jsonl"])
+    assert ev.main([*ARGS, "--confirm-paid"]) == 1
+    assert fake_provider == []
+    assert "eval/answers.jsonl" in capsys.readouterr().err
+
+
+def test_nothing_changed_since_the_freeze():
+    from eval import freeze
+
+    assert freeze.changed() == [], "If the change is intended, run python -m eval.freeze --write and explain it."
+
+
+def test_a_key_repeated_by_an_answer_is_removed(fake_provider, monkeypatch, tmp_path):
+    leak = SimpleNamespace(content=[SimpleNamespace(type="text", text="key: not-a-real-key")], stop_reason="end_turn",
+                           usage=SimpleNamespace(input_tokens=1, output_tokens=1))
+    monkeypatch.setattr(ev.llm.anthropic, "Anthropic", lambda **_: SimpleNamespace(messages=SimpleNamespace(create=lambda **_: leak)))
+    ev.main([*ARGS, "--confirm-paid"])
+    assert "not-a-real-key" not in next(tmp_path.glob("*.json")).read_text()
 
 
 def test_the_key_is_never_written(fake_provider, tmp_path, capsys):

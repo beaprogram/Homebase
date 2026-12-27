@@ -42,9 +42,13 @@ from unittest.mock import patch
 from app.models.schemas import ListingResult
 from app.services import llm
 from app.services.constraints import Constraints
-from eval import corpus
+from eval import corpus, freeze
 
-SETS = {"dev": corpus.HERE / "answers.jsonl", "heldout": corpus.HERE / "answers_heldout.jsonl"}
+SETS = {
+    "dev": corpus.HERE / "answers.jsonl",  # read while the feature was built
+    "heldout": corpus.HERE / "answers_heldout.jsonl",  # no longer clean: the scorer was corrected after its first run
+    "unseen": corpus.HERE / "answers_unseen.jsonl",  # written after the service and the scorer were frozen
+}
 RESULTS = corpus.HERE / "results"
 TOP_K = 5
 FREE_ARMS = ("fallback", "extractive", "rules")
@@ -121,7 +125,12 @@ class MeteredMessages:
         if self.spent + worst > self.max_usd:
             raise BudgetReached(f"${self.spent:.4f} spent; the next call could cost ${worst:.4f}")
         started = time.perf_counter()
-        message = self.client.messages.create(**request)
+        try:
+            message = self.client.messages.create(**request)
+        except Exception:
+            # A request that failed or timed out may still be billed, so it counts at its highest price.
+            self.spent += worst
+            raise
         usage = {
             "latency_ms": round((time.perf_counter() - started) * 1000),
             "input_tokens": message.usage.input_tokens,
@@ -359,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--arms", nargs="+", choices=FREE_ARMS + PAID_ARMS, default=list(FREE_ARMS))
     parser.add_argument("--similarity", choices=sorted(corpus.SIMILARITIES), default="minilm")
-    parser.add_argument("--set", choices=[*SETS, "all"], default="dev")
+    parser.add_argument("--set", choices=[*SETS, "all"], default="dev", help="unseen is the only clean one")
     parser.add_argument("--model", default="claude-sonnet-5-6", choices=sorted(PRICES))
     parser.add_argument("--confirm-paid", action="store_true", help="allow calls that cost money")
     parser.add_argument("--max-usd", type=float, default=1.0, help="no call is made that could pass this total")
@@ -382,6 +391,9 @@ def main(argv: list[str] | None = None) -> int:
         if not args.confirm_paid:
             print("Nothing was sent. Add --confirm-paid to run it.")
             return 2
+        if changed := freeze.changed():
+            print(f"Changed since the freeze: {', '.join(changed)}. Nothing was sent.", file=sys.stderr)
+            return 1
         if not llm.settings.anthropic_api_key:
             print("ANTHROPIC_API_KEY is not set.", file=sys.stderr)
             return 1
@@ -408,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
                     record = ask_model(meter, arm, q["question"], context, constraints)
                 except (BudgetReached, llm.anthropic.APIError) as reason:
                     # Keep what was already paid for: the report is written, marked as stopped early.
-                    stopped = f"{arm} {q['id']}: {type(reason).__name__}: {reason}"
+                    stopped = f"{arm} {q['id']}: {type(reason).__name__}"  # not its text, which could repeat a header
                     break
             record = {
                 "id": q["id"], "set": q["set"], "category": q["category"], "question": q["question"],
@@ -435,6 +447,7 @@ def main(argv: list[str] | None = None) -> int:
         "questions_sha256": {name: corpus.digest(SETS[name].read_text(encoding="utf-8")) for name in chosen},
         "prompts_sha256": {"legacy": corpus.digest(LEGACY_SYSTEM), "grounded": corpus.digest(llm.SYSTEM_PROMPT)},
         "prices_usd_per_million_tokens": PRICES[args.model] if paid else None,
+        "counted_against_limit_usd": round(meter.spent, 4) if meter else 0,
         "summary": summary,
         "answers": answers,
     }
@@ -443,7 +456,10 @@ def main(argv: list[str] | None = None) -> int:
         RESULTS.mkdir(exist_ok=True)
         kind = args.model if paid else "no-model"
         path = RESULTS / f"answers-{kind}-{args.similarity}-{args.set}.json"
-        path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        text = json.dumps(report, indent=1, ensure_ascii=False) + "\n"
+        if llm.settings.anthropic_api_key:
+            text = text.replace(llm.settings.anthropic_api_key, "[key removed]")
+        path.write_text(text, encoding="utf-8")
         print(f"-> {path.relative_to(corpus.HERE.parent)}")
     return 3 if stopped else 0
 

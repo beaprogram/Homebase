@@ -31,7 +31,7 @@ measure() { # name, image, JVM options
     start=$(date +%s%N)
     id=$(docker run --detach --cpus "$cpus" --memory "$memory" --publish 127.0.0.1::8080 \
       --env SPRING_PROFILES_ACTIVE=demo --env SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=3 \
-      --env JWT_SECRET=only-for-this-local-measurement-0123456789 --env JAVA_TOOL_OPTIONS="$3" "$2")
+      --env JWT_SECRET=only-for-this-local-measurement-0123456789 --env JAVA_TOOL_OPTIONS="$base" --env JDK_JAVA_OPTIONS="$3" "$2")
     port=$(docker port "$id" 8080 | head -1 | cut -d: -f2)
     until curl --silent --fail --max-time 5 "http://127.0.0.1:$port/actuator/health" > /dev/null; do
       if [ "$(docker inspect --format '{{.State.Running}}' "$id")" != true ] || (( $(date +%s%N) - start > 600000000000 )); then
@@ -46,7 +46,8 @@ measure() { # name, image, JVM options
 }
 
 echo "cpus=$cpus memory=$memory runs=$runs"
-measure "plain jar, full JIT      " homebase-plain "$base"
-measure "plain jar, C1 only       " homebase-plain "$base -XX:TieredStopAtLevel=1"
-measure "class archive, full JIT  " homebase-archive "$base"
-measure "class archive, C1 only   " homebase-archive "$base -XX:TieredStopAtLevel=1"
+c1="-XX:TieredStopAtLevel=1"
+measure "plain jar, full JIT             " homebase-plain ""
+measure "plain jar, C1 only              " homebase-plain "$c1"
+measure "class archive, full JIT         " homebase-archive ""
+measure "class archive, C1 only (default)" homebase-archive "$c1"

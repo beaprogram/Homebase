@@ -21,7 +21,7 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 ## What it does
 
 - **Search and save.** Filter listings by neighbourhood, type, price and bedrooms, open a detail page, and save listings to an account (Spring Boot REST API with JWT authentication).
-- **Ask in plain language.** A FastAPI service embeds the question, retrieves matching listings from PostgreSQL with pgvector, and asks Claude to answer from those listings.
+- **Ask in plain language.** A FastAPI service reads price, type, bedrooms and area from the question, filters in PostgreSQL and ranks the rest with pgvector. Claude answers from those listings and cites them. An answer with an unknown listing or an unsupported number is rejected.
 - **Run without an AI key.** Demo mode answers a fixed set of example questions. Their answers were generated ahead of time and are labelled as cached, while the listings beside them come from a live pgvector search.
 - **Analyse the market.** Python ingestors load Toronto Open Data and transit data, dbt models transform it, and a Streamlit dashboard reports on it.
 
@@ -29,16 +29,18 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 125 in total: 37 backend tests, 23 Vitest frontend tests, 34 pytest AI service tests, 6 pytest ingestion tests and 25 Playwright browser tests | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 428 in total: 37 backend, 24 frontend, 336 AI service, 6 ingestion and 25 browser tests. About 230 of the AI service tests are three checks repeated for each evaluation question | [CI workflow](.github/workflows/ci.yml) |
 | Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile, run in CI against the backend's demo profile | [playwright/tests](playwright/tests) |
-| Retrieval quality | On 30 hand-labelled queries over the 20 seeded listings: Recall@3 0.87, MRR 0.84, nDCG@5 0.85 with all-MiniLM-L6-v2. Queries with numeric limits ("under $1,700") do worst: Recall@3 0.56, because the search is semantic only | [ai-service/eval](ai-service/eval/retrieval_eval.py) |
-| Answer quality | A 40-question [evaluation](ai-service/eval/README.md) of correctness, citations, unsupported numbers and declining to answer. Two baselines without a model score 0.20 and 0.53. The language model has not been scored yet | [ai-service/eval](ai-service/eval/README.md) |
+| Retrieval | 32 held-out questions over 20 listings, before and after adding filters: Recall@3 0.56 to 0.93, and listings that break a stated condition 74% to 0%. 30 development questions: Recall@3 0.87 to 0.91 | [Evaluation](ai-service/eval/README.md) |
+| Answers without a language model | 0.44 correct on 25 questions written after the code was frozen | [Evaluation](ai-service/eval/README.md) |
 
-The quality of answers from the language model has not been measured.
+Answers from the language model have not been scored yet.
 
 The free demo was measured on December 26, 2026 from Halifax. After it had been asleep, the first search took **162 seconds** in one run and more than 190 seconds in another. The next 13 searches took 117 to 398 ms, 272 ms in the middle. The first number is what a visitor waits for, so the page now shows the time waited and keeps asking for up to five minutes.
+
+The start itself is now shorter too. The image stores the classes that a start needs and uses only the fast compiler. In GitHub Actions, limited to 0.1 CPU and 512 MB, the backend was ready after **42 seconds instead of 181** (average of two runs each, [log](https://github.com/beaprogram/Homebase/actions/runs/52055213476)). A visitor also waits for the host to start the container, which this does not include.
 
 ## Architecture
 
@@ -84,12 +86,12 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 
 ```bash
 cd backend && mvn test                                                   # 37 tests, needs Docker
-cd frontend && npm ci && npm test && npm run build                       # 23 tests
-cd ai-service && pip install -r requirements.txt && python -m pytest     # 34 tests
+cd frontend && npm ci && npm test && npm run build                       # 24 tests
+cd ai-service && pip install -r requirements.txt && python -m pytest     # 336 tests, 170 of them need TEST_DATABASE_URL
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current count: **125 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the retrieval evaluation (`python -m eval.retrieval_eval` in `ai-service/`) and prints its results in the log.
+Current count: **428 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the evaluations that need no language model and prints the results in the log.
 
 ## Tech stack
 
@@ -161,7 +163,7 @@ For a deployment that keeps data, leave the `demo` profile off and set `DB_HOST`
 
 - The public demo runs without PostgreSQL and without the AI service, and it forgets accounts on restart.
 - The AI answer path needs an Anthropic API key and generated embeddings.
-- Semantic search returns the nearest listings with no minimum similarity, so a weak match is possible. If the search itself fails, the service answers `503` instead of guessing.
+- Filters cover price, type, bedrooms, bathrooms, size and area. Anything else, such as "a pool", is matched by similarity with no minimum, so a weak match is possible. If the search itself fails, the service answers `503` instead of guessing.
 - The Prefect flow and Azure infrastructure exist as code and are not running as public infrastructure.
 - The Playwright suite runs in CI against the demo profile, so it does not cover live AI answers.
 

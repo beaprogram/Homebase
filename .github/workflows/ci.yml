@@ -74,8 +74,10 @@ jobs:
       # Free baselines only. The arms that call a language model cost money and are never run here.
       - name: Answer evaluation without a language model
         run: |
+          python -m eval.freeze
           python -m eval.answer_eval --set dev
           python -m eval.answer_eval --set heldout
+          python -m eval.answer_eval --set unseen
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-results

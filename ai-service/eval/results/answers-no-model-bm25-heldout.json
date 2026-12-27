@@ -1,6 +1,6 @@
 {
- "created_at": "2026-12-27T04:00:47+00:00",
- "commit": "ce245e0",
+ "created_at": "2026-12-27T06:51:12+00:00",
+ "commit": "6be2364",
  "uses_a_language_model": false,
  "model": null,
  "stopped_early": null,
@@ -17,6 +17,7 @@
   "grounded": "40db8faa06a90d1f"
  },
  "prices_usd_per_million_tokens": null,
+ "counted_against_limit_usd": 0,
  "summary": {
   "fallback": {
    "questions": 24,

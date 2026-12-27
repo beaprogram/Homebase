@@ -1,6 +1,6 @@
 {
- "created_at": "2026-12-27T04:00:47+00:00",
- "commit": "ce245e0",
+ "created_at": "2026-12-27T06:51:13+00:00",
+ "commit": "6be2364",
  "uses_a_language_model": false,
  "model": null,
  "stopped_early": null,
@@ -10,13 +10,14 @@
   "dev"
  ],
  "questions_sha256": {
-  "dev": "749c3de3e2854383"
+  "dev": "e403a2bba8990e1d"
  },
  "prompts_sha256": {
   "legacy": "37aa2b832dfc4a7d",
   "grounded": "40db8faa06a90d1f"
  },
  "prices_usd_per_million_tokens": null,
+ "counted_against_limit_usd": 0,
  "summary": {
   "fallback": {
    "questions": 40,
@@ -54,10 +55,10 @@
    },
    "evidence_retrieved": {
     "n": 30,
-    "value": 0.833,
+    "value": 0.867,
     "ci95": [
-     0.664,
-     0.927
+     0.703,
+     0.947
     ]
    },
    "grounded": {
@@ -75,7 +76,7 @@
    },
    "citation_recall": {
     "n": 30,
-    "value": 0.878
+    "value": 0.894
    },
    "correct_by_category": {
     "attribute": {
@@ -148,18 +149,18 @@
    "questions": 40,
    "correct": {
     "n": 40,
-    "value": 0.525,
+    "value": 0.55,
     "ci95": [
-     0.375,
-     0.671
+     0.398,
+     0.693
     ]
    },
    "correct_answerable": {
     "n": 30,
-    "value": 0.533,
+    "value": 0.567,
     "ci95": [
-     0.361,
-     0.698
+     0.392,
+     0.726
     ]
    },
    "declined_unanswerable": {
@@ -180,10 +181,10 @@
    },
    "evidence_retrieved": {
     "n": 30,
-    "value": 0.967,
+    "value": 1.0,
     "ci95": [
-     0.833,
-     0.994
+     0.886,
+     1.0
     ]
    },
    "grounded": {
@@ -201,7 +202,7 @@
    },
    "citation_recall": {
     "n": 30,
-    "value": 0.667
+    "value": 0.683
    },
    "correct_by_category": {
     "attribute": {
@@ -262,10 +263,10 @@
     },
     "selection": {
      "n": 8,
-     "value": 0.75,
+     "value": 0.875,
      "ci95": [
-      0.409,
-      0.929
+      0.529,
+      0.978
      ]
     }
    }
@@ -306,10 +307,10 @@
    },
    "evidence_retrieved": {
     "n": 30,
-    "value": 0.967,
+    "value": 1.0,
     "ci95": [
-     0.833,
-     0.994
+     0.886,
+     1.0
     ]
    },
    "grounded": {
@@ -327,7 +328,7 @@
    },
    "citation_recall": {
     "n": 30,
-    "value": 0.983
+    "value": 1.0
    },
    "correct_by_category": {
     "attribute": {
@@ -779,13 +780,13 @@
     "filters": [],
     "answer": "Based on your query, here are some relevant listings: Sun-filled Studio Midtown, Bright 1BR in the Annex, Modern 2BR Condo Downtown.",
     "scores": {
-     "context_has_evidence": false,
+     "context_has_evidence": true,
      "abstained": false,
      "unsupported_numbers": [],
      "cited_outside_context": [],
      "grounded": true,
      "correct": false,
-     "citation_recall": 0.5,
+     "citation_recall": 1.0,
      "citation_precision": 0.3333333333333333
     }
    },
@@ -1799,13 +1800,13 @@
     ],
     "answer": "Sun-filled Studio Midtown: $1,600 a month, for rent. South-facing studio with juliet balcony. All utilities included. Walk to Eglinton and TTC.",
     "scores": {
-     "context_has_evidence": false,
+     "context_has_evidence": true,
      "abstained": false,
      "unsupported_numbers": [],
      "cited_outside_context": [],
      "grounded": true,
-     "correct": false,
-     "citation_recall": 0.5,
+     "correct": true,
+     "citation_recall": 1.0,
      "citation_precision": 1.0
     }
    },
@@ -2821,13 +2822,13 @@
     "answer": "Listings that match for rent: Sun-filled Studio Midtown, $1,600 a month; Bright 1BR in the Annex, $1,850 a month; Modern 2BR Condo Downtown, $3,200 a month; Cozy Studio in Leslieville, $1,450 a month; Spacious 3BR Family Home Leaside, $4,100 a month.",
     "answerable": true,
     "scores": {
-     "context_has_evidence": false,
+     "context_has_evidence": true,
      "abstained": false,
      "unsupported_numbers": [],
      "cited_outside_context": [],
      "grounded": true,
      "correct": false,
-     "citation_recall": 0.5,
+     "citation_recall": 1.0,
      "citation_precision": 0.2
     }
    },

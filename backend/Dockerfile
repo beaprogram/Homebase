@@ -16,5 +16,8 @@ RUN java -Djarmode=tools -jar /build/app.jar extract --destination . \
  && rm -r /build \
  && JWT_SECRET=used-only-for-the-training-run-of-this-image-build SPRING_PROFILES_ACTIVE=demo \
     java -XX:+UseSerialGC -XX:ArchiveClassesAtExit=app.jsa -Dspring.context.exit=onRefresh -jar app.jar
+# Compile with the fast compiler only. At 0.1 CPU this halves the start and costs peak speed that the demo never needs.
+# Set JDK_JAVA_OPTIONS to an empty value to get the full compiler back.
+ENV JDK_JAVA_OPTIONS="-XX:TieredStopAtLevel=1"
 EXPOSE 8080
 ENTRYPOINT ["java", "-XX:SharedArchiveFile=app.jsa", "-jar", "app.jar"]
