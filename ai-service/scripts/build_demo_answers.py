@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 from app.config import settings
 from app.services import demo
 from app.services.embedding import embed_text
-from app.services.llm import ask_claude
-from app.services.retrieval import retrieve_listings
+from app.services.llm import answer_question
+from app.services.retrieval import retrieve
 
 TOP_K = 5
 EXAMPLES = [
@@ -41,18 +41,23 @@ def main() -> int:
     examples = []
     for question in EXAMPLES:
         embedding = [round(value, 6) for value in embed_text(question)]
-        listings = retrieve_listings(embedding, TOP_K)
+        found = retrieve(question, embedding, TOP_K)
+        listings = found.listings
         if not listings:
             print(f"No listings retrieved for {question!r}; are embeddings seeded?", file=sys.stderr)
             return 1
-        answer = ask_claude(question, listings)
+        answer = answer_question(question, listings, found.constraints)
+        if answer.source != "live":
+            print(f"No usable model answer for {question!r}: {answer.note}", file=sys.stderr)
+            return 1
         examples.append(
             {
                 "question": question,
                 "embedding": embedding,
                 "listing_ids": [listing.id for listing in listings],
                 "listing_titles": [listing.title for listing in listings],
-                "answer": answer,
+                "answer": answer.text,
+                "citations": answer.citations,
             }
         )
         print(f"{question}\n  -> {', '.join(listing.title for listing in listings)}")

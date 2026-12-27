@@ -37,6 +37,30 @@ describe('AskPanel', () => {
     expect(screen.getByPlaceholderText(/2-bedroom rentals/)).toHaveValue(EXAMPLE)
   })
 
+  it('shows the filters and only the listings the answer cites', async () => {
+    mocked.get.mockRejectedValue(new Error('404'))
+    mocked.post.mockResolvedValue({
+      data: {
+        answer: 'The Cozy Studio in Leslieville is $1,450 a month.',
+        listings: [
+          { id: 3, title: 'Cozy Studio in Leslieville', price: 1450, type: 'RENTAL' },
+          { id: 12, title: 'Sun-filled Studio Midtown', price: 1600, type: 'RENTAL' },
+        ],
+        citations: [3],
+        filters: ['for rent', 'under $1,700'],
+        query_time_ms: 10,
+        answer_source: 'live',
+      },
+    })
+    render(<AskPanel />)
+    await userEvent.type(screen.getByPlaceholderText(/2-bedroom rentals/), 'cheapest studio{Enter}')
+
+    expect(await screen.findByText('Filters read from your question: for rent, under $1,700')).toBeInTheDocument()
+    expect(screen.getByText('Listings this answer is based on:')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Cozy Studio/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Sun-filled/ })).not.toBeInTheDocument()
+  })
+
   it('shows no example chips when the AI service has none', async () => {
     mocked.get.mockRejectedValue(new Error('404'))
     render(<AskPanel />)

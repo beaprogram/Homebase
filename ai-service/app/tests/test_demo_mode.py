@@ -9,6 +9,9 @@ from app.config import settings
 from app.main import app, lifespan
 from app.models.schemas import ListingResult
 from app.services import demo
+from app.services.constraints import Constraints
+from app.services.llm import Answer
+from app.services.retrieval import Retrieved
 
 QUESTION = "Pet-friendly places near the lake"
 STORED_EMBEDDING = [0.25, -0.5, 0.125]
@@ -70,8 +73,8 @@ async def get_examples():
 @pytest.mark.asyncio
 async def test_example_question_gets_cached_answer_with_live_retrieval(demo_on):
     with patch("app.routers.ask.embed_text", must_not_run), \
-         patch("app.routers.ask.ask_claude", must_not_run), \
-         patch("app.routers.ask.retrieve_listings", return_value=RETRIEVED) as retrieve:
+         patch("app.routers.ask.answer_question", must_not_run), \
+         patch("app.routers.ask.retrieve", return_value=Retrieved(RETRIEVED, Constraints())) as retrieve:
         # Case, spacing and a question mark do not make it a different question.
         response = await post_ask({"query": "  pet-friendly places NEAR the lake? ", "top_k": 10})
 
@@ -82,14 +85,14 @@ async def test_example_question_gets_cached_answer_with_live_retrieval(demo_on):
     assert "claude-test-model" in data["note"] and "2026-12-14" in data["note"]
     assert [listing["id"] for listing in data["listings"]] == [9]
     # The stored question embedding drives the search, with the top_k the answer was written for.
-    retrieve.assert_called_once_with(STORED_EMBEDDING, 4)
+    retrieve.assert_called_once_with(QUESTION, STORED_EMBEDDING, 4)
 
 
 @pytest.mark.asyncio
 async def test_other_questions_are_declined_without_embedding_or_model(demo_on):
     with patch("app.routers.ask.embed_text", must_not_run), \
-         patch("app.routers.ask.ask_claude", must_not_run), \
-         patch("app.routers.ask.retrieve_listings", must_not_run):
+         patch("app.routers.ask.answer_question", must_not_run), \
+         patch("app.routers.ask.retrieve", must_not_run):
         response = await post_ask({"query": "three bedroom condos in Leslieville"})
 
     assert response.status_code == 200
@@ -121,8 +124,8 @@ async def test_examples_is_empty_outside_demo_mode_without_a_file(tmp_path, monk
 async def test_live_mode_is_labelled_live(monkeypatch):
     monkeypatch.setattr(settings, "demo_mode", False)
     with patch("app.routers.ask.embed_text", return_value=[0.0] * 384), \
-         patch("app.routers.ask.retrieve_listings", return_value=RETRIEVED), \
-         patch("app.routers.ask.ask_claude", return_value="Live answer."):
+         patch("app.routers.ask.retrieve", return_value=Retrieved(RETRIEVED, Constraints())), \
+         patch("app.routers.ask.answer_question", return_value=Answer("Live answer.", [9], True)):
         response = await post_ask({"query": QUESTION})
     data = response.json()
     assert data["answer_source"] == "live"

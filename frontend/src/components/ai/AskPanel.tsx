@@ -9,6 +9,14 @@ const AI_BASE = import.meta.env.VITE_AI_SERVICE_URL ?? ''
 // Set to "false" for a deployment without the AI service, such as the free public demo.
 const ASK_ENABLED = import.meta.env.VITE_ASK_ENABLED !== 'false'
 
+/** The listings an answer cites, or everything that was found when it cites none. */
+function sources(result: AskResponse) {
+  const cited = result.listings.filter((l) => result.citations?.includes(l.id))
+  return cited.length > 0
+    ? { label: 'Listings this answer is based on:', listings: cited }
+    : { label: 'Listings found for this question:', listings: result.listings }
+}
+
 export default function AskPanel() {
   return ASK_ENABLED ? <AskForm /> : <AskUnavailable />
 }
@@ -43,6 +51,8 @@ function AskForm() {
       .then((res) => setExamples(res.data.questions ?? []))
       .catch(() => setExamples([]))
   }, [])
+
+  const shown = result && sources(result)
 
   const ask = async (question: string) => {
     if (!question.trim()) return
@@ -119,19 +129,22 @@ function AskForm() {
         <p className="mt-3 text-sm text-red-500">{error}</p>
       )}
 
-      {result && !loading && (
+      {result && shown && !loading && (
         <div className="mt-4 space-y-3">
+          {!!result.filters?.length && (
+            <p className="text-xs text-slate-500">Filters read from your question: {result.filters.join(', ')}</p>
+          )}
           <div className="bg-violet-50 rounded-lg p-4 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
             {result.answer}
           </div>
           {result.note && (
             <p className="text-xs text-slate-500">{result.note}</p>
           )}
-          {result.listings.length > 0 && (
+          {shown.listings.length > 0 && (
             <div>
-              <p className="text-xs font-medium text-slate-500 mb-2">Relevant listings cited:</p>
+              <p className="text-xs font-medium text-slate-500 mb-2">{shown.label}</p>
               <div className="space-y-1">
-                {result.listings.map((l: Listing) => (
+                {shown.listings.map((l: Listing) => (
                   <a
                     key={l.id}
                     href={`/listings/${l.id}`}

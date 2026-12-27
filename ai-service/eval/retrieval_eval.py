@@ -1,133 +1,139 @@
-"""Retrieval evaluation for the Ask HomeBase panel.
+"""Retrieval evaluation for the Ask HomeBase panel: similarity only, against filters plus similarity.
 
-Embeds every seeded listing exactly as data/ingestion/seed_embeddings.py does (title, description,
-neighbourhood; all-MiniLM-L6-v2; normalised), embeds each labelled query the way the /ask endpoint
-does, and ranks listings by cosine similarity. With normalised vectors and no index, that is the same
-order PostgreSQL's `embedding <=> query` produces in app/services/retrieval.py.
+Both systems see the same questions, the same similarity scores and the same labels.
 
-The queries in queries.jsonl are synthetic and labelled by hand. None of them is one of the four
-demo questions in scripts/build_demo_answers.py, which were used while building the feature.
+    python -m eval.retrieval_eval                            # MiniLM, as in production. Needs the model
+    python -m eval.retrieval_eval --similarity bm25          # no download
+    python -m eval.retrieval_eval --set heldout
 
-    python -m eval.retrieval_eval            # from ai-service/, prints a table and writes eval/results.json
+Sets
+    dev      30 questions that were used while building the feature
+    heldout  32 questions that were written and committed before the filter code existed
 """
 
 from __future__ import annotations
 
+import argparse
 import json
-import math
-import re
+import statistics
 import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SEED_SQL = HERE.parents[1] / "backend" / "src" / "main" / "resources" / "db" / "migration" / "V2__seed_listings.sql"
-QUERIES = HERE / "queries.jsonl"
-RESULTS = HERE / "results.json"
-MODEL = "all-MiniLM-L6-v2"
-KS = (1, 3, 5)
+from eval import corpus
 
-_ROW = re.compile(r"\(\s*'((?:[^']|'')*)','((?:[^']|'')*)','((?:[^']|'')*)','((?:[^']|'')*)',")
-
-
-def load_listings(sql_path: Path = SEED_SQL) -> list[dict]:
-    """Title, description and neighbourhood of every seeded listing, in seed order."""
-    rows = _ROW.findall(sql_path.read_text(encoding="utf-8"))
-    unquote = lambda s: s.replace("''", "'")  # noqa: E731
-    return [
-        {"title": unquote(t), "description": unquote(d), "neighbourhood": unquote(n)}
-        for t, d, _address, n in rows
-    ]
-
-
-def listing_text(listing: dict) -> str:
-    """The text seed_embeddings.py embeds for a listing."""
-    return f"{listing['title']} {listing['description'] or ''} {listing['neighbourhood'] or ''}".strip()
-
-
-def load_queries(path: Path = QUERIES) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+SETS = {"dev": corpus.HERE / "queries.jsonl", "heldout": corpus.HERE / "queries_heldout.jsonl"}
+RESULTS = corpus.HERE / "results"
+TOP_K = 5
 
 
 def recall_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
     return len(set(ranked[:k]) & relevant) / len(relevant)
 
 
-def hit_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
-    return 1.0 if set(ranked[:k]) & relevant else 0.0
-
-
 def reciprocal_rank(ranked: list[str], relevant: set[str]) -> float:
-    for position, title in enumerate(ranked, start=1):
-        if title in relevant:
-            return 1.0 / position
-    return 0.0
+    return next((1.0 / i for i, title in enumerate(ranked, 1) if title in relevant), 0.0)
 
 
-def ndcg_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
-    dcg = sum(1.0 / math.log2(i + 2) for i, title in enumerate(ranked[:k]) if title in relevant)
-    ideal = sum(1.0 / math.log2(i + 2) for i in range(min(k, len(relevant))))
-    return dcg / ideal if ideal else 0.0
-
-
-def score(ranked: list[str], relevant: set[str]) -> dict[str, float]:
-    out = {f"recall@{k}": recall_at_k(ranked, relevant, k) for k in KS}
-    out.update({f"hit@{k}": hit_at_k(ranked, relevant, k) for k in KS})
-    out["mrr"] = reciprocal_rank(ranked, relevant)
-    out["ndcg@5"] = ndcg_at_k(ranked, relevant, 5)
+def score(ranked: list, query: dict) -> dict[str, float]:
+    """Metrics for one ranking. Each metric appears only for the questions it is defined for."""
+    relevant, returned = set(query["relevant"]), ranked[:TOP_K]
+    titles = [x.title for x in returned]
+    if not relevant:
+        return {"empty_when_nothing_matches": float(not returned)}
+    out = {
+        "recall@3": recall_at_k(titles, relevant, 3),
+        "recall@5": recall_at_k(titles, relevant, 5),
+        "mrr@5": reciprocal_rank(titles, relevant),
+        "precision@5": len(set(titles) & relevant) / len(titles) if titles else 0.0,
+    }
+    if query.get("where"):
+        broken = [x for x in returned if not corpus.satisfies(x, query["where"])]
+        out["violations@5"] = len(broken) / len(returned) if returned else 0.0
     return out
 
 
 def mean(rows: list[dict[str, float]]) -> dict[str, float]:
-    return {key: round(sum(r[key] for r in rows) / len(rows), 3) for key in rows[0]}
+    values = defaultdict(list)
+    for row in rows:
+        for name, value in row.items():
+            values[name].append(value)
+    return {name: round(sum(v) / len(v), 3) for name, v in values.items()}
 
 
-def evaluate(embed, listings: list[dict], queries: list[dict]) -> dict:
-    titles = [listing["title"] for listing in listings]
-    unknown = {t for q in queries for t in q["relevant"]} - set(titles)
-    if unknown:
+def evaluate(similarity, listings: list, queries: list[dict]) -> dict:
+    known = {x.title for x in listings}
+    if unknown := {t for q in queries for t in q["relevant"]} - known:
         raise ValueError(f"Labels name listings that are not seeded: {sorted(unknown)}")
 
-    listing_vectors = embed([listing_text(listing) for listing in listings])
-    per_query, by_category = [], defaultdict(list)
-    started = time.perf_counter()
+    rows, timing = [], defaultdict(list)
     for q in queries:
-        [qv] = embed([q["query"]])
-        sims = [sum(a * b for a, b in zip(qv, lv)) for lv in listing_vectors]
-        ranked = [titles[i] for i in sorted(range(len(titles)), key=lambda i: -sims[i])]
-        metrics = score(ranked, set(q["relevant"]))
-        per_query.append({"id": q["id"], "category": q["category"], "query": q["query"],
-                          "top5": ranked[:5], "relevant": q["relevant"], **metrics})
-        by_category[q["category"]].append(metrics)
-    elapsed_ms = (time.perf_counter() - started) * 1000 / len(queries)
+        started = time.perf_counter()
+        scores = similarity.scores(q["query"])
+        timing["similarity"].append(time.perf_counter() - started)
+        row = {"id": q["id"], "category": q["category"], "query": q["query"], "relevant": q["relevant"]}
+        for name, rank in corpus.SYSTEMS.items():
+            started = time.perf_counter()
+            ranked, constraints = rank(listings, scores, q["query"])
+            timing[name].append(time.perf_counter() - started)
+            row[name] = {"top5": [x.title for x in ranked[:TOP_K]], **score(ranked, q)}
+            if name == "after":
+                row["filters"] = constraints.describe()
+        rows.append(row)
 
+    metrics = lambda name, chosen: mean([{k: v for k, v in r[name].items() if k != "top5"} for r in chosen])  # noqa: E731
+    by_category = defaultdict(list)
+    for row in rows:
+        by_category[row["category"]].append(row)
     return {
-        "model": MODEL,
+        "similarity": similarity.name,
         "listings": len(listings),
         "queries": len(queries),
-        "overall": mean([{k: v for k, v in r.items() if isinstance(v, float)} for r in per_query]),
-        "by_category": {c: {"queries": len(rows), **mean(rows)} for c, rows in sorted(by_category.items())},
-        "mean_query_ms_cpu": round(elapsed_ms, 1),
-        "per_query": per_query,
+        "overall": {name: metrics(name, rows) for name in corpus.SYSTEMS},
+        "by_category": {
+            c: {"queries": len(chosen), **{name: metrics(name, chosen) for name in corpus.SYSTEMS}}
+            for c, chosen in sorted(by_category.items())
+        },
+        "median_ms": {name: round(statistics.median(v) * 1000, 3) for name, v in timing.items()},
+        "per_query": rows,
     }
 
 
-def main() -> int:
-    from sentence_transformers import SentenceTransformer
-
-    model = SentenceTransformer(MODEL)
-    embed = lambda texts: [v.tolist() for v in model.encode(texts, normalize_embeddings=True)]  # noqa: E731
-    report = evaluate(embed, load_listings(), load_queries())
-    RESULTS.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-
-    print(f"{report['queries']} queries over {report['listings']} listings, {report['model']}")
-    print(json.dumps(report["overall"]))
-    for category, metrics in report["by_category"].items():
-        print(f"  {category:<14} {json.dumps(metrics)}")
+def show(report: dict, name: str) -> None:
+    print(f"\n{name}: {report['queries']} questions, {report['listings']} listings, similarity {report['similarity']}")
+    names = ["recall@3", "recall@5", "mrr@5", "precision@5", "violations@5", "empty_when_nothing_matches"]
+    print(f"{'':<16}{'n':>4} " + "".join(f"{n[:12]:>14}" for n in names))
+    groups = [("ALL", report["queries"], report["overall"])]
+    groups += [(c, m["queries"], m) for c, m in report["by_category"].items()]
+    for label, count, values in groups:
+        for system in corpus.SYSTEMS:
+            cells = "".join(f"{values[system].get(n, '-'):>14}" for n in names)
+            print(f"{label[:9]:<10}{system:<6}{count:>4} {cells}")
+    print("median ms:", report["median_ms"])
     for row in report["per_query"]:
-        if row["hit@5"] == 0.0:
-            print(f"  MISS {row['id']} {row['query']!r} -> {row['top5'][:3]}")
+        after = row["after"]
+        if after.get("recall@5", 1) < 1 or after.get("empty_when_nothing_matches", 1) < 1 or after.get("violations@5"):
+            print(f"  CHECK {row['id']} {row['query']!r} filters={row['filters']} top={after['top5'][:3]}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--similarity", choices=sorted(corpus.SIMILARITIES), default="minilm")
+    parser.add_argument("--set", choices=[*SETS, "all"], default="all")
+    parser.add_argument("--no-write", action="store_true")
+    args = parser.parse_args(argv)
+
+    listings = corpus.load_listings()
+    similarity = corpus.SIMILARITIES[args.similarity](listings)
+    for name in SETS if args.set == "all" else [args.set]:
+        report = evaluate(similarity, listings, corpus.load_jsonl(SETS[name]))
+        report["questions_sha256"] = corpus.digest(SETS[name].read_text(encoding="utf-8"))
+        show(report, name)
+        if not args.no_write:
+            RESULTS.mkdir(exist_ok=True)
+            path = Path(RESULTS / f"retrieval-{args.similarity}-{name}.json")
+            path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 
 

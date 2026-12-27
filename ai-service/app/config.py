@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     anthropic_api_key: str = ""
     llm_model: str = "claude-sonnet-4-6"
+    llm_timeout_seconds: float = 30
     embedding_model: str = "all-MiniLM-L6-v2"
 
     # A complete connection string, when set, is used as given. Docker Compose passes one, and a
