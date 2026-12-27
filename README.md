@@ -8,7 +8,7 @@ Toronto housing search that combines structured filters, saved listings and natu
 
 ## Live demo
 
-**[Open the demo](https://homebase-frontend-54zw.onrender.com)** to search the 20 seeded listings, filter them, create a throwaway account and save listings. It sleeps when idle, so the first visit can take about two minutes.
+**[Open the demo](https://homebase-frontend-54zw.onrender.com)** to search the 20 seeded listings, filter them, create a throwaway account and save listings. It sleeps when idle, so the first visit can take up to four minutes.
 
 The demo runs the real Spring Boot backend on an in-memory database, so accounts and saved listings disappear when it restarts. AI questions are not part of it, because they need PostgreSQL with pgvector. The Docker Compose setup below runs the complete stack.
 
@@ -35,7 +35,7 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile, run in CI against the backend's demo profile | [playwright/tests](playwright/tests) |
 | Retrieval quality | On 30 hand-labelled queries over the 20 seeded listings: Recall@3 0.87, MRR 0.84, nDCG@5 0.85 with all-MiniLM-L6-v2. Queries with numeric limits ("under $1,700") do worst: Recall@3 0.56, because the search is semantic only | [ai-service/eval](ai-service/eval/retrieval_eval.py) |
 
-No retrieval-quality or latency measurements have been taken yet.
+Latency and the quality of generated answers have not been measured.
 
 ## Architecture
 
@@ -160,7 +160,7 @@ For a deployment that keeps data, leave the `demo` profile off and set `DB_HOST`
 - The AI answer path needs an Anthropic API key and generated embeddings.
 - Semantic search returns the nearest listings with no minimum similarity, so a weak match is possible. If the search itself fails, the service answers `503` instead of guessing.
 - The Prefect flow and Azure infrastructure exist as code and are not running as public infrastructure.
-- The Playwright suite needs the full local stack and is not part of CI yet.
+- The Playwright suite runs in CI against the demo profile, so it does not cover live AI answers.
 
 ## Contributing and security
 
