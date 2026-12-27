@@ -17,7 +17,7 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/measure-startup.sh 2 | tee -a "$GITHUB_STEP_SUMMARY"

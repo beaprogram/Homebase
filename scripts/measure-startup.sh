@@ -7,8 +7,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 runs=${1:-3} cpus=${CPUS:-0.1} memory=${MEMORY:-512m}
+log=$(mktemp)
 base="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Xss512k"
-docker build --quiet --tag homebase-archive backend > /dev/null
+docker build --progress plain --tag homebase-archive backend > "$log" 2>&1 || { tail -n 60 "$log"; exit 1; }
 docker build --quiet --tag homebase-plain --file - backend > /dev/null <<'DOCKERFILE'
 FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
 WORKDIR /app
