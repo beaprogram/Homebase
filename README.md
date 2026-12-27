@@ -29,7 +29,7 @@ The demo runs the real Spring Boot backend on an in-memory database, so accounts
 
 | Result | Measured | Source |
 |---|---|---|
-| Automated tests | 428 in total: 37 backend, 24 frontend, 336 AI service, 6 ingestion and 25 browser tests. About 230 of the AI service tests are three checks repeated for each evaluation question | [CI workflow](.github/workflows/ci.yml) |
+| Automated tests | 433 in total: 37 backend, 24 frontend, 341 AI service, 6 ingestion and 25 browser tests. About 230 of the AI service tests are three checks repeated for each evaluation question | [CI workflow](.github/workflows/ci.yml) |
 | Database coverage | One browse, filter, register and save workflow runs through the full backend on both PostgreSQL 16 (Testcontainers) and the in-memory demo database | [integration tests](backend/src/test/java/com/homebase/integration) |
 | Seed data | 20 Toronto listings with coordinates, loaded by a Flyway migration | [V2__seed_listings.sql](backend/src/main/resources/db/migration/V2__seed_listings.sql) |
 | End-to-end suite | 25 Playwright tests covering home, auth, search and save, listing detail, AI questions and mobile, run in CI against the backend's demo profile | [playwright/tests](playwright/tests) |
@@ -87,11 +87,11 @@ Stop with `docker compose down`. Add `-v` only to delete the local database volu
 ```bash
 cd backend && mvn test                                                   # 37 tests, needs Docker
 cd frontend && npm ci && npm test && npm run build                       # 24 tests
-cd ai-service && pip install -r requirements.txt && python -m pytest     # 336 tests, 170 of them need TEST_DATABASE_URL
+cd ai-service && pip install -r requirements.txt && python -m pytest     # 341 tests, 170 of them need TEST_DATABASE_URL
 cd data/ingestion && pip install -r requirements.txt && python -m pytest # 6 tests
 ```
 
-Current count: **428 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the evaluations that need no language model and prints the results in the log.
+Current count: **433 tests**, including the 25-test [Playwright suite](playwright/README.md), passing in [CI](.github/workflows/ci.yml) on every push and pull request. CI also runs the evaluations that need no language model and prints the results in the log.
 
 ## Tech stack
 

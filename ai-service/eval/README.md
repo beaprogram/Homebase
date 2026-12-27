@@ -80,10 +80,31 @@ right listing among wrong ones.
 
 ## Running the model (paid)
 
-```bash
-python -m eval.answer_eval --arms legacy grounded --set all --model claude-sonnet-4-6                                # prints the cost, sends nothing
-python -m eval.answer_eval --arms legacy grounded --set all --model claude-sonnet-4-6 --confirm-paid --max-usd 1     # runs it
-```
+Run it on your own computer, so the key stays there. Use Python 3.12 and start in `ai-service/`.
+
+| Step | Command | What to expect |
+| --- | --- | --- |
+| 1 | `git pull` | The latest `main` |
+| 2 | `python3.12 -m venv .venv` | |
+| 3 | `source .venv/bin/activate` | |
+| 4 | `pip install -r requirements.txt` | A large download, because of PyTorch |
+| 5 | `python -m eval.freeze` | "Nothing changed since the freeze." If not, stop |
+| 6 | `python -m eval.answer_eval --arms fallback extractive rules grounded legacy --set all --model claude-sonnet-4-6` | The expected cost. Sends nothing |
+| 7 | `read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY` | Paste the key and press Enter. It is not shown and not saved in the shell history |
+| 8 | The command of step 6 with `--confirm-paid --max-usd 1` | The paid run. Never raise the limit to finish a stopped run without deciding it |
+| 9 | `unset ANTHROPIC_API_KEY` | |
+| 10 | `python -m eval.compare eval/results/answers-claude-sonnet-4-6-minilm-all.json --review review.md` | The results for each set, and the answers to read |
+
+`grounded` runs before `legacy`, so a run that reaches the limit still has the service's own answers. The baselines are in
+the same report, so every arm gets the same questions.
+
+`compare.py` keeps the development, held-out and unseen questions apart. For each it prints correctness with an interval,
+groundedness, citation precision and recall, unsupported numbers, abstention accuracy, delay, tokens and cost, and on how
+many questions only the model or only a baseline was right.
+
+**Before publishing:** read `review.md`. The scorer cannot see a false statement without a number, a listing or a listed
+phrase. Publish the unseen result first, also when it is bad. Do not change a label, the prompt or the scorer after the
+run and then run it again on the same questions.
 
 `legacy` is the first prompt with similarity search. `grounded` is the service's own code: filters, structured listing
 facts, checks and at most one correction. Before each request the script adds the highest possible cost of that request
