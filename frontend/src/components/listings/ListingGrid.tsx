@@ -27,7 +27,7 @@ function Loading() {
       <span className="sr-only">Loading listings</span>
       {slow && (
         <p className="max-w-sm text-sm text-slate-500">
-          The demo server sleeps when nobody is using it. Starting it can take about two minutes.
+          The demo server sleeps when nobody is using it. Starting it can take up to four minutes.
         </p>
       )}
     </div>
